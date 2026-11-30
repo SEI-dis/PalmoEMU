@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// App build: 6323a6ec8570b723
+// App build: 80ee17e09ef6926f
 // Message keys are localized by the requesting page.
 const tr=source=>source;
 importScripts('./offline-manifest.js');
@@ -110,8 +110,7 @@ async function ownsActiveRelease(){
   try{worker.postMessage({type:'app-version',probe:true},[channel.port2]);}catch{finish(false);}
  });
 }
-async function cacheAsset(cache,url,retry=false){
- const hit=await cache.match(url);if(hit)return hit;
+async function fetchAsset(url,retry){
  const integrity=integrities.get(url);
  if(!/^sha256-[A-Za-z0-9+/]{43}=$/.test(integrity||''))throw new Error(tr('アプリのファイルを確認できませんでした。アプリを更新してから、もう一度お試しください。'));
  // Integrity is checked by fetch before any bytes reach the cache or a caller.
@@ -132,7 +131,24 @@ async function cacheAsset(cache,url,retry=false){
   response=null;
   await new Promise(resolve=>setTimeout(resolve,attempt===0?1000:3000));
  }
- await cache.put(url,response.clone());return response;
+ return response;
+}
+async function cacheAsset(cache,url,retry=false){
+ const hit=await cache.match(url);if(hit)return hit;
+ const response=await fetchAsset(url,retry);await cache.put(url,response.clone());return response;
+}
+async function serveAsset(url){
+ let cache;
+ try{
+  cache=await caches.open(cacheName);
+  const hit=await cache.match(url)||await reuseAsset(cache,url,await cacheSources(await previousCaches()),false);
+  if(hit)return hit;
+ }catch{/* Cache Storage can be unavailable even when the network works. */}
+ const response=await fetchAsset(url,false);
+ // Playback can use verified network bytes even if the cache is full.
+ // Install and explicit offline downloads still require a successful write.
+ if(cache)try{await cache.put(url,response.clone());}catch{}
+ return response;
 }
 // Update reuse is content-verified, independent of HTTP freshness or ETags.
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -187,7 +203,12 @@ self.addEventListener('fetch',e=>{
  if(e.request.mode!=='navigate'&&(u.origin!==base.origin||u.search)){e.respondWith(new Response(null,{status:403}));return;}
  if(e.request.method!=='GET'||u.origin!==base.origin||u.search)return;
  if(u.href===base.href)u.pathname+='index.html';if(!allowed.has(u.href))return;
- e.respondWith((async()=>{try{const cache=await caches.open(cacheName);return await cache.match(u.href)||await reuseAsset(cache,u.href,await cacheSources(await previousCaches()),false)||await cacheAsset(cache,u.href);}catch{return new Response(null,{status:503,statusText:'Application file unavailable for this version'});}})());
+ e.respondWith(serveAsset(u.href).catch(()=>{
+  // A missing shell from an older release cannot be mixed with new modules.
+  // The independent updater remains reachable even without the library page.
+  if(e.request.mode==='navigate'&&u.href===new URL('index.html',base).href)return Response.redirect(new URL('update.html',base),302);
+  return new Response(null,{status:503,statusText:'Application file unavailable for this version'});
+ }));
 });
 self.addEventListener('message',e=>{
  const port=e.ports[0];if(!port)return;

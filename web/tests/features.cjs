@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+const {chooseFilter}=require('./choose-filter.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {chromium}=require('./browser-runtime.cjs'),roms=require('./cartridges.cjs');
 (async()=>{const b=await chromium.launch({headless:true,...(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{}),args:['--autoplay-policy=no-user-gesture-required']});
@@ -6,7 +7,7 @@ try{const c=await b.newContext({viewport:{width:390,height:844}}),p=await c.newP
 await p.goto(process.env.TEST_URL||'http://127.0.0.1:4173/');await p.getByText('ゲームを追加しましょう').waitFor();
 for(const system of ['gba','nes']){const file=path.join(os.tmpdir(),'feature-'+process.pid+'.'+system);fs.writeFileSync(file,roms[system]());try{await p.locator('#rom-input').setInputFiles(file);await p.locator('.game-launch').nth(system==='gba'?0:1).waitFor();}finally{fs.unlinkSync(file);}}
 await p.locator('.game-launch').first().click();await p.locator('.game-info-play').click();await p.locator('#loading').waitFor({state:'hidden'});await p.waitForTimeout(300);
-await p.locator('#player-menu').click();await p.locator('[data-setting=showFps]').check();await p.locator('[data-setting=filter]').selectOption('edge4x');await p.locator('[data-action=play]').click();await p.waitForTimeout(1400);
+await p.locator('#player-menu').click();await p.locator('[data-setting=showFps]').check();await chooseFilter(p,'edge4x');await p.locator('[data-action=play]').click();await p.waitForTimeout(1400);
 assert.deepEqual(await p.locator('#screen canvas').evaluate(c=>[c.width,c.height]),[960,640]);assert.match(await p.locator('#fps-meter').textContent(),/\d+\.\d fps/);console.log('NORMAL',await p.locator('#fps-meter').textContent());
 for(let i=0;i<4;i++)await p.locator('#boost').click();await p.waitForTimeout(1800);assert.match(await p.locator('#fps-meter').textContent(),/5(?:倍|×)/);console.log('SPEED',await p.locator('#fps-meter').textContent());await p.locator('#boost').click();assert.equal(await p.locator('#boost').textContent(),'1×');
 await p.locator('#player-menu').click();await p.locator('[data-action=cheats]').click();await p.locator('#cheat-type').selectOption('4');await p.locator('#cheat-name').fill('Synthetic red pixel');await p.locator('#cheat-code').fill('06000000:001F');await p.locator('#cheat-add').click();await p.locator('[data-cheat-toggle="0"]').waitFor();await p.locator('#close-sheet').click();await p.waitForTimeout(250);

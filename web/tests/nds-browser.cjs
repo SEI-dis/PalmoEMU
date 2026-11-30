@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+const {chooseFilter}=require('./choose-filter.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const playwright=require('./browser-runtime.cjs'),kind=process.env.BROWSER_ENGINE||'chromium';
 (async()=>{
@@ -21,7 +22,7 @@ const playwright=require('./browser-runtime.cjs'),kind=process.env.BROWSER_ENGIN
    await stylus();
    if(process.env.SCREENSHOT_DIR){fs.mkdirSync(process.env.SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,`nds-${width}x${height}.png`)});}
   }
-  await page.setViewportSize({width:390,height:844});await page.locator('#player-menu').click();await page.locator('[data-setting=ndsSwapScreens]').check();await page.locator('[data-setting=ndsPowerSave]').uncheck();await page.locator('[data-setting=filter]').selectOption('edge2x');await page.locator('#close-sheet').click();
+  await page.setViewportSize({width:390,height:844});await page.locator('#player-menu').click();await page.locator('[data-setting=ndsSwapScreens]').check();await page.locator('[data-setting=ndsPowerSave]').uncheck();await chooseFilter(page,'edge2x');await page.locator('#close-sheet').click();
   assert.equal(await page.locator('.nds-top').getAttribute('width'),'512');const top=await page.locator('.nds-top').boundingBox(),bottom=await page.locator('.nds-bottom').boundingBox();assert.ok(bottom.y<top.y);await stylus();
   await page.locator('#player-menu').click();await page.locator('[data-action=newState]').click();await page.locator('[data-slot-load]').click();await page.locator('#sheet').waitFor({state:'hidden'});await color('.nds-top',255,0,0);
   await page.locator('#player-menu').click();await page.locator('[data-action=exit]').click();await page.locator('#player').waitFor({state:'hidden'});

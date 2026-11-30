@@ -1444,5 +1444,20 @@ export default {
  "更新あり": "Atualização disponível",
  "画像の表示範囲。矢印キーで画像を移動": "Área de recorte. Use as setas do teclado para mover a imagem.",
  "最終プレイ：⟪0⟫": "Última partida: ⟪0⟫",
- "合計⟪0⟫": "Total: ⟪0⟫"
+ "合計⟪0⟫": "Total: ⟪0⟫",
+ "PDF.js · スキンと説明書の表示": "PDF.js · Exibição de temas e manuais",
+ "説明書・攻略PDF": "Manuais e guias (PDF)",
+ "速度ボタンを長押ししている間は2倍速になります。": "Enquanto você segura o botão de velocidade, o jogo roda a 2×.",
+ "PDFが変更されました。開き直してください。": "O PDF foi alterado. Abra-o novamente.",
+ "PDFを開けませんでした。": "Não foi possível abrir o PDF.",
+ "64 MiB以下のPDFを選んでください。": "Escolha um PDF de até 64 MiB.",
+ "前のページ": "Página anterior",
+ "ページ": "Página",
+ "次のページ": "Próxima página",
+ "表示倍率": "Zoom",
+ "PDFはセーブのバックアップに含まれません。": "O PDF não é incluído no backup dos dados salvos.",
+ "このゲームのPDFを削除しますか？": "Excluir o PDF deste jogo?",
+ "PDFを選ぶ": "Escolher um PDF",
+ "グループに移動": "Ir para um grupo",
+ "カバーの列数": "Capas por linha"
 };

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+const {chooseFilter}=require('./choose-filter.cjs');
 // Real app integration in isolated profiles, using original synthetic GBA ROMs.
 const assert=require('node:assert/strict');
 const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./browser-runtime.cjs')[browserName];
@@ -23,8 +24,8 @@ const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./
   const read=label=>p.evaluate(async id=>(await (await import('./src/storage/storage.js')).get('library',id)).preferences||{},ids[label]);
   const global=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('manic-settings')));
   const range=async(value)=>p.locator('[data-setting=volume]').evaluate((el,value)=>{el.value=String(value);el.dispatchEvent(new Event('change',{bubbles:true}));},value);
-  const settings=async(speed,volume,filter)=>{await p.locator('[data-setting=speed]').selectOption(String(speed));await range(volume);await p.locator('[data-setting=filter]').selectOption(filter);};
-  const expectSettings=async(speed,volume,filter)=>{assert.equal(await p.locator('[data-setting=speed]').inputValue(),String(speed));assert.equal(Number(await p.locator('[data-setting=volume]').inputValue()),volume);assert.equal(await p.locator('[data-setting=filter]').inputValue(),filter);};
+  const settings=async(speed,volume,filter)=>{await p.locator('[data-setting=speed]').selectOption(String(speed));await range(volume);await chooseFilter(p,filter);};
+  const expectSettings=async(speed,volume,filter)=>{assert.equal(await p.locator('[data-setting=speed]').inputValue(),String(speed));assert.equal(Number(await p.locator('[data-setting=volume]').inputValue()),volume);assert.equal(await p.locator('[data-setting=filter]').getAttribute('value'),filter);};
   const play=async(label)=>{await details(label);await p.locator('.game-info-play').click();await p.locator('#loading').waitFor({state:'hidden'});};
   const exit=async()=>{await p.locator('#player-menu').click();await p.locator('[data-action=exit]').click();await p.locator('#player').waitFor({state:'hidden'});};
   const expectEngine=async(speed,volume,filter)=>assert.deepEqual(await p.evaluate(()=>({speed:testEngine.speed,volume:testEngine.volume,filter:testEngine.video.mode})),{speed,volume,filter});
@@ -36,7 +37,7 @@ const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./
   await p.reload();await instrument();await play('A');await expectEngine(2,.25,'edge2x');await exit();await play('B');await expectEngine(3,.45,'scanlines');await exit();
   // Only explicit game fields are overridden; an untouched field still inherits globally.
   await p.locator('[data-tab=settings]').click();await p.locator('[data-action=audio]').click();await p.locator('[data-setting=speed]').selectOption('4');await range(.6);assert.equal(await p.locator('[data-setting=preservePitch]').count(),0);await p.locator('#close-sheet').click();
-  await p.locator('[data-action=video]').click();await p.locator('[data-setting=filter]').selectOption('smooth');await p.locator('[data-setting=showFps]').check();await p.locator('#close-sheet').click();await p.locator('[data-tab=games]').click();
+  await p.locator('[data-action=video]').click();await chooseFilter(p,'smooth');await p.locator('[data-setting=showFps]').check();await p.locator('#close-sheet').click();await p.locator('[data-tab=games]').click();
   await details('A');await expectSettings(2,.25,'edge2x');assert.equal(await p.locator('[data-setting=preservePitch]').count(),0);await p.locator('#close-sheet').click();
   await details('B');await p.locator('[data-action=resetPreferences]').click();await p.locator('#preferences-cancel').click();await expectSettings(3,.45,'scanlines');
   const before=await p.evaluate(async id=>{const db=await import('./src/storage/storage.js');return {rom:[...await db.get('roms',id)],save:await db.get('saves',id),game:await db.get('library',id)};},ids.B);

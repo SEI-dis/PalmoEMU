@@ -4,11 +4,16 @@
 import {tr,locale} from '../i18n/index.js';
 export const libraryCategories=[['',tr('未分類')],['playing',tr('プレイ中')],['completed',tr('クリア済み')],['backlog',tr('あとで遊ぶ')]];
 export const librarySorts=[['name',tr('名前順')],['name-desc',tr('名前の逆順')],['recent',tr('最近遊んだ順')],['added',tr('追加が新しい順')],['playtime',tr('プレイ時間が長い順')]];
+export const libraryColumns=['auto','2','3','4','5'];
 const collator=new Intl.Collator(locale(),{numeric:true,sensitivity:'base'});
 export const categoryOf=game=>libraryCategories.some(([id])=>id===game.category)?game.category:'';
 export const categoryLabel=game=>libraryCategories.find(([id])=>id===categoryOf(game))[1];
 export function libraryDisplay(value){
- return {sort:librarySorts.some(([id])=>id===value?.sort)?value.sort:'name',group:['system','category','none'].includes(value?.group)?value.group:'system'};
+ return {
+  sort:librarySorts.some(([id])=>id===value?.sort)?value.sort:'name',
+  group:['system','category','none'].includes(value?.group)?value.group:'system',
+  columns:libraryColumns.includes(value?.columns)?value.columns:'auto'
+ };
 }
 export function visibleGames(games,{system='all',category='all',favorites=false,query='',sort='name'}={}){
  const search=query.normalize('NFKC').toLocaleLowerCase('ja').trim();

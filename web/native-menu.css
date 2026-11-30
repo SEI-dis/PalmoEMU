@@ -22,6 +22,30 @@ dialog.native-menu[open]{display:flex;flex-direction:column}
 .native-menu .native-value{flex:0 1 auto;max-width:44%;color:var(--menu-muted);font-size:13px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .native-menu .native-select select{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;opacity:0;cursor:pointer;grid-column:auto;font-size:16px}
 .native-menu .native-select:focus-within{outline:2px solid var(--menu-red);outline-offset:-3px}
+.filter-trigger .native-label{min-width:0;overflow-wrap:anywhere}
+.filter-trigger .native-value{max-width:45%;overflow-wrap:anywhere;text-align:right}
+.filter-trigger>svg:last-child{width:15px;color:var(--secondary)}
+.filter-picker{width:min(440px,calc(100% - 24px));padding:16px;overflow:hidden;max-height:min(88dvh,760px)}
+.filter-picker[open]{display:flex;flex-direction:column;gap:12px}
+.filter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filter-heading h2{font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.filter-heading .circle{width:40px;height:40px}
+.filter-preview{align-self:center;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#101418;flex:none;width:min(100%,calc(min(25dvh,200px)*var(--preview-aspect,1.5)));aspect-ratio:var(--preview-aspect,1.5)}
+.filter-preview canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.filter-preview[data-mode=smooth] canvas{image-rendering:auto}
+.filter-preview[data-mode=scanlines]::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0004 2px 3px)}
+.filter-preview p{margin:14px;font-size:14px}
+.filter-options{min-height:0;overflow-y:auto;overscroll-behavior:contain;background:var(--raised);border-radius:12px}
+.filter-option{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;min-height:46px;padding-inline:12px 4px;gap:2px}
+.filter-option+.filter-option{border-top:1px solid var(--line)}
+.filter-option label{align-self:stretch;display:flex;align-items:center;cursor:pointer;font-size:14px;overflow-wrap:anywhere}
+.filter-option button,.filter-option input{width:44px;height:44px;display:grid;place-items:center;margin:0;cursor:pointer}
+.filter-option button{color:var(--secondary)}
+.filter-option button[aria-pressed=true]{color:var(--accent)}
+.filter-option svg{width:20px;height:20px}
+.filter-option input{appearance:none;border:0;background:transparent}
+.filter-option input::before{content:'';width:18px;height:18px;border-radius:50%;border:2px solid var(--secondary)}
+.filter-option input:checked::before{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 45%,transparent 48%)}
 .native-menu .native-row input[type=checkbox]{width:62px;height:28px;margin:0;border-radius:20px;background:#5b5b60;flex:0 0 62px}
 .native-menu .native-row input[type=checkbox]:after{width:24px;height:24px;left:2px;top:2px;box-shadow:0 1px 3px #0002}
 .native-menu .native-row input[type=checkbox]:checked{background:var(--menu-red)}
@@ -76,3 +100,18 @@ html[data-theme=light] .native-menu .sheet-tools,html[data-theme=light] .native-
 .port-menu:has(.state-shortcuts) .sheet-head #sheet-tools{grid-column:2;grid-row:1}
 .port-menu:has(.state-shortcuts) .sheet-head #close-sheet{grid-column:3;grid-row:1}
 .navigation-spacer{width:42px;flex-shrink:0}#game-favorite-button[aria-pressed=true]{color:var(--accent)}
+
+.game-manual{width:min(760px,calc(100% - 20px));max-height:min(92dvh,920px);padding:16px;overscroll-behavior:contain}
+.game-manual[open]{display:flex;flex-direction:column;gap:10px}
+.game-manual .sheet-head{margin:0}
+.game-manual .sheet-note{margin:0}
+.manual-controls,.manual-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.manual-controls button,.manual-controls input,.manual-controls select{min-height:40px;border:0;border-radius:9px;background:var(--raised);color:var(--text);text-align:center}
+.manual-controls button{width:40px;font-size:23px}
+.manual-controls input{width:4em;max-width:68px;appearance:textfield}
+.manual-controls input::-webkit-inner-spin-button{display:none}
+.manual-controls select{margin-inline-start:auto;padding-inline:8px}
+.manual-paper{background:var(--raised);border-radius:6px;height:min(62dvh,660px);min-height:50px;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.manual-paper canvas{display:block;height:auto;margin-inline:auto;max-width:none}
+.manual-actions button{min-height:44px;padding:8px 14px}
+@media(max-height:450px){.game-manual{max-height:97dvh;gap:4px;padding:8px 12px}.manual-paper{height:50dvh}}

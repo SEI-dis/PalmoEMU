@@ -44,6 +44,11 @@ const kind=process.env.BROWSER_ENGINE||'chromium',base=process.env.TEST_URL||'ht
   await page.locator('[data-tab=games]').click();await game().waitFor();await observeCore();
   assert.equal(await game().getAttribute('aria-haspopup'),null,'Direct start is not announced as a dialog');assert.match(await game().getAttribute('aria-label'),/プレイ/);
   assert.equal(await menu().getAttribute('aria-haspopup'),'dialog');
+  const cover=await game().boundingBox();
+  await page.mouse.move(cover.x+cover.width/2,cover.y+10);await page.mouse.down();
+  await page.locator('#sheet.game-info .game-info-play').waitFor();await page.mouse.up();
+  assert.equal(await page.evaluate(()=>quickStartLoads),0,'Holding a quick-start cover opens details without launching');
+  await close();
   await menu().click();await page.locator('#sheet.game-info .game-info-play').waitFor();
   assert.equal(await page.evaluate(()=>quickStartLoads),0,'Ellipsis still opens details');assert.equal(await page.locator('#player').isVisible(),false);await close();
   // A removed ROM retains its details and reattach action, including when quick

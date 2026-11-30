@@ -9,8 +9,9 @@ export function representationImages(skin,rep){
  const visit=value=>{if(typeof value==='string'&&Object.hasOwn(skin.images,value))keys.add(value);else if(value&&typeof value==='object')Object.values(value).forEach(visit);};
  visit(rep);return [...keys].map(key=>skin.images[key]);
 }
-export async function offlineGamePlan(games,settings,{width,height,screenWidth=width,screenHeight=height}){
+export async function offlineGamePlan(games,settings,{width,height,screenWidth=width,screenHeight=height,hasManual=false}){
  const cores=new Set(),files=new Set(),base=new URL('../../',import.meta.url),pending=new Map();
+ if(hasManual){files.add('vendor/pdfjs/pdf.mjs');files.add('vendor/pdfjs/pdf.worker.mjs');files.add('vendor/pdfjs/cmaps.zip');}
  // Include both orientations and the full screen (PWA/fullscreen). Account for
  // safe-area/browser bars when choosing among layouts; never infer from UA.
  const boxes=[];for(const [w,h]of [[width,height],[height,width],[screenWidth,screenHeight],[screenHeight,screenWidth]]){

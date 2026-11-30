@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+const {chooseFilter}=require('./choose-filter.cjs');
 // Isolated storage and an original synthetic cartridge; never uses user games.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const pw=require('./browser-runtime.cjs'),kind=process.env.BROWSER_ENGINE||'chromium';
@@ -67,10 +68,10 @@ const pw=require('./browser-runtime.cjs'),kind=process.env.BROWSER_ENGINE||'chro
    const rects=await p.locator('.nds-display canvas').evaluateAll(cs=>cs.map(c=>{const r=c.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};}));
    for(const r of rects){assert.ok(r.x>=(width>height?47:0)-.1&&r.x+r.width<=width-(width>height?47:0)+.1);assert.ok(r.y>=(width>height?0:47)-.1&&r.y+r.height<=height-(width>height?21:34)+.1);}
    await touch();
-   await p.locator('#player-menu').click();await p.locator('[data-setting=filter]').selectOption('scanlines');await p.locator('#close-sheet').click();
+   await p.locator('#player-menu').click();await chooseFilter(p,'scanlines');await p.locator('#close-sheet').click();
    const overlays=await p.locator('.nds-display').evaluate(e=>['::before','::after'].map((pseudo,i)=>{const s=getComputedStyle(e,pseudo),c=e.querySelectorAll('canvas')[i];return {content:s.content,w:parseFloat(s.width),cw:c.getBoundingClientRect().width,pointer:s.pointerEvents};}));
    for(const o of overlays){assert.equal(o.content,'""');assert.ok(Math.abs(o.w-o.cw)<.1);assert.equal(o.pointer,'none');}await touch();
-   await p.locator('#player-menu').click();await p.locator('[data-setting=filter]').selectOption('pixel');await p.locator('#close-sheet').click();
+   await p.locator('#player-menu').click();await chooseFilter(p,'pixel');await p.locator('#close-sheet').click();
    await p.locator('#toast').evaluate(e=>e.style.visibility='hidden');
    await p.screenshot({path:path.join(dir,kind+`-safe-${width}x${height}.png`)});
   }

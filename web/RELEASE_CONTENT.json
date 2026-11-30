@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "purpose": "Exact content inventory; does not certify copyright or license compliance.",
-  "archiveCount": 19,
+  "archiveCount": 20,
   "files": [
     {
       "path": ".gitignore",
@@ -47,8 +47,8 @@
     },
     {
       "path": "LICENSE_AUDIT.md",
-      "bytes": 52265,
-      "sha256": "e93834e7b111bf3103c9ad5bb05969b567ee87cd49f71c37a5b895ba0ad5d04a",
+      "bytes": 52868,
+      "sha256": "e509102c8ee9c61114214cb3cd83a9ab02bbf768713513b5b2fcad9e6fe5981d",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -59,8 +59,8 @@
     },
     {
       "path": "LOCALIZATION_REVIEW.md",
-      "bytes": 55956,
-      "sha256": "8280a32251657f26f535b160ca638deb02bebc5722d7a57cba883253494bec31",
+      "bytes": 58515,
+      "sha256": "4b9bdc2e1d40435a5462cfa10e5cf42bfa7ff6779c3ab9265aaa551d896da1e3",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -77,26 +77,26 @@
     },
     {
       "path": "NOTICES.md",
-      "bytes": 76031,
-      "sha256": "db1c4736f296598e8458d45b76adb664b98287b58ee52d47c08a444ca15a8a30",
+      "bytes": 76266,
+      "sha256": "1b6e4002f8f093e082cf346f40886dbe3f23e50d53d1fc7db88f71dd95f8fffe",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "PRIVACY_AUDIT.md",
-      "bytes": 25028,
-      "sha256": "c36feadbf66448b023f0e9c64b78dbd7409c379dfeaf6ba6eb62dc8d5e71893f",
+      "bytes": 25072,
+      "sha256": "a1e9b4336ef31c9254a3b11315aa57e1bc6a50345297af0e25a8265c7a0d79a7",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "README.md",
-      "bytes": 108473,
-      "sha256": "409b9ba980b75c62170131be9aa220ab5d534834b7608accf02f59e9e2df68d7",
+      "bytes": 109956,
+      "sha256": "79ea8f33d84e8dc2318e3bcc700649e9efc435a5f87afeed3ac575641e424a46",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "RELEASE_VALIDATION.md",
-      "bytes": 343861,
-      "sha256": "89d451946113c9b03839e9c9b4a7e3a32ea994f3f8232beea94a50ca38e4854b",
+      "bytes": 347109,
+      "sha256": "48e4f602a76a32ccd6d9704f4ff494e0c7a188e2d29374ae3d15315fcdb9ca3e",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -107,8 +107,8 @@
     },
     {
       "path": "SOURCES.json",
-      "bytes": 63850,
-      "sha256": "b577a5054429006e20aeab5152b5ad599cd237821267ff32f1e544f02d882964",
+      "bytes": 64263,
+      "sha256": "e722caf73e04d66ac42f5e55f3c1e2f5a2da9a7a74a1bd4983766c4906f5c35a",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -905,8 +905,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 9270,
-      "sha256": "07adb2d01ffcd0bd44b1b8dcbe6e3edb5e5bfcead2bf950a5ca2006935f5c127",
+      "bytes": 9642,
+      "sha256": "096cc5b796306d98b7f35b4076fccec26b0005d8d5de84825f9335d47423eb7e",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -917,14 +917,14 @@
     },
     {
       "path": "library.css",
-      "bytes": 3952,
-      "sha256": "653e6e9f97874aa02c78aabbe049a753880c6d199ce4f401d158bb07d8807914",
+      "bytes": 5476,
+      "sha256": "5bb73ad5796d8c7f298a3e5f960b24e01ae346090a641f4a111c45bf0734c945",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "licenses.html",
-      "bytes": 24368,
-      "sha256": "a22f408837f9c64152393655069490c6df99c1d3177613ba8cb21dd066920ae2",
+      "bytes": 27770,
+      "sha256": "6b42a5a7d6ca510e07adbfe215801187d88e4c5da0a0a50ba6d084e0f84701ca",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1028,6 +1028,12 @@
       "bytes": 10174,
       "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
       "component": "retained-license-notices"
+    },
+    {
+      "path": "licenses/PDFjs-CMaps-Adobe.txt",
+      "bytes": 2080,
+      "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2",
+      "component": "adobe-cmaps-bsd-3-clause"
     },
     {
       "path": "licenses/RUST-COPYRIGHT-library.html",
@@ -1145,8 +1151,8 @@
     },
     {
       "path": "native-menu.css",
-      "bytes": 9778,
-      "sha256": "99cff2ed99154c4ca2770dde9be018b16aa263004f528dc3ddad68d169be5403",
+      "bytes": 13267,
+      "sha256": "d77e650a51209fe3ff685a404efcf1cd3482d8f6691b01052c56927a372423b6",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1163,14 +1169,14 @@
     },
     {
       "path": "notices.html",
-      "bytes": 161538,
-      "sha256": "3cee45554c0155ad2c1cbb5bb9816482822619adca7154f78b32c01f44d52871",
+      "bytes": 169976,
+      "sha256": "5aa826b428abca54efabc5b1f5b3182b8535d871b2d15e61da03a358d1071efa",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "package.json",
-      "bytes": 10070,
-      "sha256": "38b77371acc0551a416b2f8424233d3ffb5584c23d05465a73d0a4cf2f6f2aa2",
+      "bytes": 10124,
+      "sha256": "37286828f191c54f2a1055a7a399d1a3f6f52a000c4d51566e752c45aa39332d",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1181,8 +1187,8 @@
     },
     {
       "path": "release-notes.json",
-      "bytes": 147244,
-      "sha256": "e0b384acdb31d649af112207b64d76ed88520d9b4bdd94eae4c9237c2f2b0cc8",
+      "bytes": 155121,
+      "sha256": "d6a84ddf114fc502a5cfa609b17cadf2b95aa3ce40ac7598f15f42592faf3423",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1193,8 +1199,8 @@
     },
     {
       "path": "scripts/audit-content.py",
-      "bytes": 8635,
-      "sha256": "599403e26b0fdb21b47906132ae0c897ee66c52d54a8927d493b9b6a1496f020",
+      "bytes": 8747,
+      "sha256": "1f3f8bf9177fab4f13886c41200504439139d04343088801505d189f92ff9f4c",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1223,8 +1229,8 @@
     },
     {
       "path": "scripts/build-offline.cjs",
-      "bytes": 5534,
-      "sha256": "bc7a54a68392bd4b15d6d3eab1002ad721cd887cd3457f0533a8e26188806373",
+      "bytes": 5566,
+      "sha256": "e2428c111fd77c8c3c5799df58b6ccb9f9c2df9e8d282a3b59998246c34e67c0",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1301,8 +1307,8 @@
     },
     {
       "path": "scripts/i18n/state.json",
-      "bytes": 184780,
-      "sha256": "c03f68199b69b22b8d348612c695ca456544183393d7ef3071ef3dc4d473ee8d",
+      "bytes": 186446,
+      "sha256": "aa106cdb751a122fe9c14cb674c15255e00625641839e6f89d7fb481082075cf",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1333,6 +1339,12 @@
       "path": "scripts/lib/module-links.mjs",
       "bytes": 3514,
       "sha256": "c5645029de2857137c2b866624b1391a1b2fa7042632cb36093c25731d089176",
+      "component": "web-port-code-and-documentation"
+    },
+    {
+      "path": "scripts/package-pdf-cmaps.py",
+      "bytes": 1535,
+      "sha256": "c7e12e8e8bb37ce5103d2eb4cd1d5543c7fd4ec6a23a11eab4c50c7035bb9c74",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1433,8 +1445,8 @@
     },
     {
       "path": "scripts/test-all.cjs",
-      "bytes": 6705,
-      "sha256": "f225c24d8e1b08f356a44c2d3d8b796ddba9de7cf13829a4d3314af597117331",
+      "bytes": 6719,
+      "sha256": "cee1a2fce74cf4ff92b8c173696d60fc6010af4c1f7316a5661b29800a023708",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -36239,8 +36251,8 @@
     },
     {
       "path": "sources/manicemu-ui/README.md",
-      "bytes": 17089,
-      "sha256": "fb8453714941ba63e61a464aa62882e8bb56344ac65af79f00ea0b6ae13b4bc6",
+      "bytes": 18381,
+      "sha256": "fd6dc106a9b9ff639b7c95074fc17ab8d8389431317effe032428b8de0e0098d",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -38957,8 +38969,8 @@
     },
     {
       "path": "sources/pdfjs-build.json",
-      "bytes": 2171,
-      "sha256": "acf31f62f5da762ab9b5347ebe8653e37ffa7cad4d3208d35ca535a9736cd639",
+      "bytes": 2677,
+      "sha256": "34736f0a66aba973bf2c6da0849a8ba7395672590f1fe6e6313010eabbf96976",
       "component": "pdfjs-apache-2.0"
     },
     {
@@ -41033,8 +41045,8 @@
     },
     {
       "path": "src/app.js",
-      "bytes": 81227,
-      "sha256": "1ded3a4d5fb2e7748a858ca5d0c948846aaa173c32ef0686d3214f411fc97cf6",
+      "bytes": 82374,
+      "sha256": "0532747ee0178cfd88c46819aa8a964056ff15e5be239f45be7fa72be89dc588",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41092,6 +41104,12 @@
       "component": "web-port-code-and-documentation"
     },
     {
+      "path": "src/components/filter-picker.js",
+      "bytes": 5401,
+      "sha256": "32c7a7bef455000f5ded976863bbdf75132ace91300a49c25d836224bb29a9e6",
+      "component": "web-port-code-and-documentation"
+    },
+    {
       "path": "src/components/filter-strength.js",
       "bytes": 451,
       "sha256": "3aeeb61ae50ce800eb75065ba07fd60b428db7023a65a79449ae8f55c72256fd",
@@ -41116,6 +41134,12 @@
       "component": "web-port-code-and-documentation"
     },
     {
+      "path": "src/components/item-hold.js",
+      "bytes": 1271,
+      "sha256": "7b12457f1eb1c040a392b56284ff627a124c0fc56f1729fa918ed0bc0513a496",
+      "component": "web-port-code-and-documentation"
+    },
+    {
       "path": "src/components/language-setting.js",
       "bytes": 1106,
       "sha256": "4661c864ab0c9f39f4751354ae9b0511f98bcdac9cb2bcc9170a4f4ddcc15736",
@@ -41123,8 +41147,8 @@
     },
     {
       "path": "src/components/manic-ui.js",
-      "bytes": 4801,
-      "sha256": "0c6c431c9f2cd4f202125ad25f6214c15d6044965eed1c1cfb844db268da03c9",
+      "bytes": 4987,
+      "sha256": "b69e8e6cc66e783b3bd37efd9b0ca32b32314cd431c21e9e411a183990dc444a",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41315,50 +41339,50 @@
     },
     {
       "path": "src/i18n/locales/de.js",
-      "bytes": 163299,
-      "sha256": "e4ce18d09b1ebf58f685ed225480f4a2abfb3279b201539ebc4d87e28e6c55eb",
+      "bytes": 164413,
+      "sha256": "da6e3cad600caa0d8002478cc72b091dcac4089c2727c752e81f3ea18d64d00b",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "src/i18n/locales/en.js",
-      "bytes": 143715,
-      "sha256": "aadb350a4c802ef2ca0864dd175ed2c99fb57614718d903cc7c0a36d2cb5e57f",
+      "bytes": 144643,
+      "sha256": "3d5205d687cf40ab302515a980dc67d44c4af0f49f4911c93382bd2cdb19fc7e",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "src/i18n/locales/es.js",
-      "bytes": 161367,
-      "sha256": "a3e16b5f2ed1779c448ba966fc7227b4312308d1b366f771fa0b91adf7cd4104",
+      "bytes": 162414,
+      "sha256": "0fc3cb98dcc4021345d7cc0502a1149f8e55999162236c8cb3766cd29520b1e4",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "src/i18n/locales/fr.js",
-      "bytes": 166579,
-      "sha256": "9da86eea896b39575a26cc3b297d553b571239ba61aa02ec6f831a510835357e",
+      "bytes": 167640,
+      "sha256": "d5e5982bf460bf906488a0c3a080c1cc6104879db972f290365b395382d53820",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "src/i18n/locales/ko.js",
-      "bytes": 162687,
-      "sha256": "7e19b6daba8cb0dcf729e378626dc1ac2d4c29cd714c47ed0ea07ce933a8ca14",
+      "bytes": 163746,
+      "sha256": "eb4bcd0761bd8edafc4072248184146693d7a61c30d3fe0a3be2d666fd15dbb4",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "src/i18n/locales/pt.js",
-      "bytes": 157755,
-      "sha256": "cfaa447112acd4a9d6489ab6b74d63543ec6cc1019d68efd7b452d9106320f53",
+      "bytes": 158753,
+      "sha256": "bc23c7d793587ed552f0314aaa3f12077f2eb7acf4878b9f36e7397ad531dd1c",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "src/i18n/locales/zh-Hans.js",
-      "bytes": 140992,
-      "sha256": "c15be2f4e77bb07b93baf80936e6b73a8e6c47405121e84e52305383ddf0f817",
+      "bytes": 141928,
+      "sha256": "8f2045a993c6cb8235601806351aa092df381eb55dd3210779f7adf274c8d8d6",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "src/i18n/locales/zh-Hant.js",
-      "bytes": 141574,
-      "sha256": "b3ab1176f149156a0b8bcc43360363780e3d7dc500e5da9985b76af0637524b6",
+      "bytes": 142507,
+      "sha256": "377f5e9814b3b8d182f65aadd83caf3f6174a54272e530c5424732b43e78c376",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41398,6 +41422,12 @@
       "component": "web-port-code-and-documentation"
     },
     {
+      "path": "src/input/speed-button.js",
+      "bytes": 1805,
+      "sha256": "802eccdd778caa09d099833f6356c08462a099fba6f7f4035fa84b8fd1cf73c9",
+      "component": "web-port-code-and-documentation"
+    },
+    {
       "path": "src/input/startup-input.js",
       "bytes": 1690,
       "sha256": "d260daf04b8b2eeac4fd27b8421e106a1d52d22a2b8f61210c9d7c62001ac239",
@@ -41429,8 +41459,8 @@
     },
     {
       "path": "src/library/library.js",
-      "bytes": 2261,
-      "sha256": "0dd868dc60cde2a80c0fc3881a00817b5255e13683d03fc527a242028477ce27",
+      "bytes": 2395,
+      "sha256": "e65277e10fa011ff0db339caee4a2e2c4e0c464e333e82588318e9362c4494d8",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41579,8 +41609,8 @@
     },
     {
       "path": "src/runtime/diagnostic-sources.js",
-      "bytes": 5226,
-      "sha256": "36c7d757188db371e9fe23d773346d3d6eee4c3e920bc9672210e4173e18c297",
+      "bytes": 5353,
+      "sha256": "0b22e7014037f691e41ccc59493616886fbe7929ae324573db15aa45b576d151",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41669,8 +41699,8 @@
     },
     {
       "path": "src/skins/skin-pointers.js",
-      "bytes": 2357,
-      "sha256": "b0335919264f373779b1d2a7aede6a1b6809659f9ebe9bf9f4c7ea1d2f04c991",
+      "bytes": 2374,
+      "sha256": "100f0b6159454dfefdb629a22db9fb98a74330691724365d2efe60cb767d847b",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41837,8 +41867,8 @@
     },
     {
       "path": "src/storage/storage.js",
-      "bytes": 58675,
-      "sha256": "a782515af61260a7ab03352a54c0b892ea4f4fc853822cbd2d181345ff6d99ef",
+      "bytes": 61078,
+      "sha256": "8e47405cac8e1b71d3cb16ac80c59d1322c71760d2dfdd3fa8f964694b0294d3",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41873,8 +41903,8 @@
     },
     {
       "path": "src/updates/offline-plan.js",
-      "bytes": 2321,
-      "sha256": "3e61d38e6548a1d5b822e8b8ede778e00a53de3fe94cb1ae0b6e698a9e4a93d3",
+      "bytes": 2465,
+      "sha256": "b3a47a0ca047c466a835db9788a4a82dc08866ecb584735114bc72f8cc7ba94b",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41927,8 +41957,14 @@
     },
     {
       "path": "src/views/game-info.js",
-      "bytes": 12883,
-      "sha256": "0631ffdb6f30f054bdf89295ed541f53af042cfdb7e371252627984cda9e95c5",
+      "bytes": 12915,
+      "sha256": "c9fe59d99a9930fd9847381e5fd84a17356709a7add9c464a7f81891ed0c9e64",
+      "component": "web-port-code-and-documentation"
+    },
+    {
+      "path": "src/views/game-manual.js",
+      "bytes": 10633,
+      "sha256": "8c2898b0a48c20b346b1f4444aed61e75ba32d091dea1168902190e147bd0cdc",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41957,8 +41993,8 @@
     },
     {
       "path": "src/views/library.js",
-      "bytes": 12117,
-      "sha256": "0e2fe3eb8296a15fd1a33aaf731b9d1489d259cac5a29c9a4f75d054d5ac8f50",
+      "bytes": 15619,
+      "sha256": "11cc429ea7ff00ab8f6bee314c4ebfaf19998c6d141b5e2a3125b16b137e65e4",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41993,8 +42029,8 @@
     },
     {
       "path": "src/views/settings.js",
-      "bytes": 7175,
-      "sha256": "cd75b0455c1d13de104f62bff23172991a460779ac4772aa74601952b41a39e7",
+      "bytes": 7048,
+      "sha256": "f43d089a044139cef47bf35e10c801870113a6149a5e7df90cea2ceff68270e4",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42017,8 +42053,8 @@
     },
     {
       "path": "src/views/states.js",
-      "bytes": 14021,
-      "sha256": "8f8baef348b1e78800c3f9904d2bfd6789fcd4cb6537cefb61d730667869e376",
+      "bytes": 15680,
+      "sha256": "f25fb64b3e14cc23138cc7b8acf9b78389c2da510dc93acef47eaf2ddc6bb373",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42035,14 +42071,14 @@
     },
     {
       "path": "style.css",
-      "bytes": 39989,
-      "sha256": "b9231dec38426e35446da98ce88178404c7c3a6729ecfeb39731a1778dd7e340",
+      "bytes": 40629,
+      "sha256": "3d301bdc546162e135d0bcb385bced6aeece48f08352324bea767c4895cbbeb4",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "sw.js",
-      "bytes": 17492,
-      "sha256": "4e21d37d6c666236aa7e416160ca2acb7cf12b2821ef53ba7d03b04571fa2ee0",
+      "bytes": 18300,
+      "sha256": "dead27cca9250008a66e61202568ed5d7a209f7810f4507072ad0a9f84fec63c",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42148,6 +42184,12 @@
       "component": "web-port-code-and-documentation"
     },
     {
+      "path": "tests/choose-filter.cjs",
+      "bytes": 413,
+      "sha256": "ebf21ffab59a8a8240cb8198a12d20685861289d504eb5d5c8283510425795ae",
+      "component": "web-port-code-and-documentation"
+    },
+    {
       "path": "tests/clown-update.cjs",
       "bytes": 4971,
       "sha256": "41d12a71a1df87435e10d4ecab446a8011829ed56d751fb9b6619b4d385f12c2",
@@ -42239,8 +42281,8 @@
     },
     {
       "path": "tests/features.cjs",
-      "bytes": 6508,
-      "sha256": "e1bc8427d8a1619a0f8c90bb8b99a8bb79871af6112aca7358aac29b6644a7c7",
+      "bytes": 6529,
+      "sha256": "7ae2d50733ad5f37e3a0d17ab56d42aaad81740ca6ce910c829ea0b75484478a",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42256,6 +42298,12 @@
       "component": "web-port-code-and-documentation"
     },
     {
+      "path": "tests/game-manual.cjs",
+      "bytes": 6669,
+      "sha256": "8d054f4b2597a3776fbff5245ac94a19f55e4d7e9e208299e70287464c7b1c7b",
+      "component": "web-port-code-and-documentation"
+    },
+    {
       "path": "tests/game-navigation.cjs",
       "bytes": 6869,
       "sha256": "26f7de664653fea2b0e025b7b37e4e412f2bca327bc7261625f25ff50a88ecfe",
@@ -42263,8 +42311,8 @@
     },
     {
       "path": "tests/game-preferences.cjs",
-      "bytes": 11888,
-      "sha256": "be5478fe32d837c1145455c58c08fa889268689eefeb051d939cacb00bc21da3",
+      "bytes": 11884,
+      "sha256": "57e2ecfef52c68ff5044cfe67364a5e4407ec6cebb8ae03c98954c1554e3b3f7",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42401,8 +42449,8 @@
     },
     {
       "path": "tests/library.cjs",
-      "bytes": 9545,
-      "sha256": "2ed379f569d9ec9cb5a085c6777f52849c1ce1317135a02cb8029b1cf8c77cf7",
+      "bytes": 11459,
+      "sha256": "939684e7f9834ce95f09ea5559fbd9eab07a34ad735b45a675c7a953907e3f61",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42503,8 +42551,8 @@
     },
     {
       "path": "tests/nds-browser.cjs",
-      "bytes": 6159,
-      "sha256": "63b1f351f5f423b3b9c591ccf3378d217cb53fa6ec5ab18d56d8a4da76170bee",
+      "bytes": 6180,
+      "sha256": "55b8fe441f8ee12e507647d2d42c466dee35b9ac7d3064e59ca0e6bff0c1fbf2",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42569,8 +42617,8 @@
     },
     {
       "path": "tests/nds-skin.cjs",
-      "bytes": 11058,
-      "sha256": "a67b707e962ad292f2a9419ea536e92761420eb3df1f97fde133d46d7c897a0a",
+      "bytes": 11046,
+      "sha256": "8b1a3547d8039bff86504921d880b6d6a1b221ea5fbfdf6a1c4e3495f727dd19",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42623,8 +42671,8 @@
     },
     {
       "path": "tests/quick-start.cjs",
-      "bytes": 8764,
-      "sha256": "b49330b016084899a32566c8d59160b8dfec89791e722bfcfb3be2c3ff544b46",
+      "bytes": 9118,
+      "sha256": "c13606065a54e52d2cd2bc34f64384a1e7dca54ce128c31515e7bff362399b86",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42827,8 +42875,8 @@
     },
     {
       "path": "tests/speed-control.cjs",
-      "bytes": 5796,
-      "sha256": "5be96ad994bcc89b427cd2012f4e60fbc851ac24b58b49d6cffbda72b873163f",
+      "bytes": 6925,
+      "sha256": "eb5e9fe71cad3b7f18eae6f7c9da2cb03ce03f10239a1c7366d20ef0a25e4dd7",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42977,8 +43025,8 @@
     },
     {
       "path": "tests/state-ui.cjs",
-      "bytes": 22753,
-      "sha256": "1f9be26b471b1e4d3a4a801edec6f551c4354e3410a9e4e00cac8d80748afb36",
+      "bytes": 23568,
+      "sha256": "21fe561d368289afe2179fb18224863b029d9897f1ebfe66cfc75e574c728669",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -43049,8 +43097,8 @@
     },
     {
       "path": "tests/update-download.cjs",
-      "bytes": 10410,
-      "sha256": "5bf6755e0f7c5968d46d21510cdbbc03256a3d9b6287238bbbee83de4c3dea15",
+      "bytes": 11238,
+      "sha256": "b188d944407f3f724da7431df02c5e0c0829b03c98192155b93b95fdc8794369",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -43061,14 +43109,14 @@
     },
     {
       "path": "tests/update-safety.cjs",
-      "bytes": 17831,
-      "sha256": "d5a9615d977d89709ee5603e295f66709e599ebcdb383219bd26acb6cb3ec8e0",
+      "bytes": 18144,
+      "sha256": "0c0207b9e2029975e182c58f9bc8d2a9c123e789a9a687e5b08ec8b02e5930f3",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "tests/update.cjs",
-      "bytes": 49417,
-      "sha256": "a01fc942a5df4048dee44b3dbbabad924f3476b5f0d03a0801c1f214f88599ec",
+      "bytes": 49447,
+      "sha256": "13e441ad8c3e3ce901fbad6e77ac05f72145d31e8cde62a54de05d7831151f58",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -43097,14 +43145,14 @@
     },
     {
       "path": "tests/video-filters.cjs",
-      "bytes": 11137,
-      "sha256": "840620bc9e5f2444833fcdd49522b8a138f5eee4c66f819f1e216dec3b76e1eb",
+      "bytes": 12339,
+      "sha256": "d560cc134c26f849d4938455d3355b18cc9a932d6b8c46ada689ffcecd3bded5",
       "component": "web-port-code-and-documentation"
     },
     {
       "path": "tests/video-strength.cjs",
-      "bytes": 5784,
-      "sha256": "c5cefe14eca82c4e77efc81605a1718dbc686e0f05841fd4fa97b29e9287c43f",
+      "bytes": 5838,
+      "sha256": "e8b2f5772d8971c0d8add90af2caab39d333da8eb076bdca52dfe61711856b47",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -43130,6 +43178,1026 @@
       "bytes": 8402,
       "sha256": "eae1eb2268ef5ef348e41ec5507d83a7197632810f693b789497d4ee985ef91b",
       "component": "lucide-isc-feather-mit"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip",
+      "bytes": 1186303,
+      "sha256": "cf1f9f8f5369f7f96548e128aac9fe572b3a6bc4adc3c50afbf225bcbfc48785",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78-EUC-H.bcmap",
+      "bytes": 2404,
+      "sha256": "d92a261336dc18b8c03a46eb4d462382d33f4338fa195d303256b2031434c874",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78-EUC-V.bcmap",
+      "bytes": 173,
+      "sha256": "61670bebc4e4827b67230c054fd0d820d6e30c3584d02e386804e62bbedc032a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78-H.bcmap",
+      "bytes": 2379,
+      "sha256": "ece6415b853d61e1b2560165151407d35cf16e6556932b85a13ea75276b77402",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78-RKSJ-H.bcmap",
+      "bytes": 2398,
+      "sha256": "696b1f973c97623496703809eaaa5f9b40696c77540057413f4b826a08edfa7b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78-RKSJ-V.bcmap",
+      "bytes": 173,
+      "sha256": "53cb6d560ab377da48cf65d6dcacb0bdb31f13fab7066c580de38c12a73a7ff9",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78-V.bcmap",
+      "bytes": 169,
+      "sha256": "289000f02fd34872b6975503217f33abae6bee676e7d28f640473a67c8db1712",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78ms-RKSJ-H.bcmap",
+      "bytes": 2651,
+      "sha256": "a2442595218f5f8bd8e1b42188e368587d876cfe0cc4cd87196f077c878f72e2",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!78ms-RKSJ-V.bcmap",
+      "bytes": 290,
+      "sha256": "f8ddceba96bfd9d3740bd1789ee30d1f47c78371520a8084f71f7df58f19be0b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!83pv-RKSJ-H.bcmap",
+      "bytes": 905,
+      "sha256": "44040051ec818fe09b9703472bea72efd2759d5eeb5ff0d77c718d6bb5e6d1df",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!90ms-RKSJ-H.bcmap",
+      "bytes": 721,
+      "sha256": "c13e043e85ff715b75bb03801e8fd0fb8f3a75e4a48496faa6baaf92b5b48ba1",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!90ms-RKSJ-V.bcmap",
+      "bytes": 290,
+      "sha256": "499bb916ce1adbe4289b6e5811f4dc20eb238cdc2ffad20cf26ae56716885bab",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!90msp-RKSJ-H.bcmap",
+      "bytes": 715,
+      "sha256": "7b8b3b8bbf821702e9a4df9f3596ce292380c8c1b0925dedadbb4e4b2d80498b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!90msp-RKSJ-V.bcmap",
+      "bytes": 291,
+      "sha256": "6296c2b5c07dca8128e96d5296d621a3268803d4fa0e5812a21e52fe2802aacb",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!90pv-RKSJ-H.bcmap",
+      "bytes": 982,
+      "sha256": "fb5103f03d3a34547e18d316e52b6d9b26e485c662999222f84d2ba54c2e4fa8",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!90pv-RKSJ-V.bcmap",
+      "bytes": 260,
+      "sha256": "7bcb5ad2ba55b9662ce379e16c2d9cc2b82d621a579807353741172e4af615c2",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Add-H.bcmap",
+      "bytes": 2419,
+      "sha256": "a2ffab28b990998181bcca9b0e914bb2207820f100ae31d5c469444892e5ad8e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Add-RKSJ-H.bcmap",
+      "bytes": 2413,
+      "sha256": "b29f4b52e2465d0485856d5e69f1ba69927deb2848d8fd328c8035583b35bb7e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Add-RKSJ-V.bcmap",
+      "bytes": 287,
+      "sha256": "2aa2232c283a3f5d0997c2834a36cead0b79ce2657944cfeed08140c293460ff",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Add-V.bcmap",
+      "bytes": 282,
+      "sha256": "25125d3b1be64e86b2df5b3344170b45a42bcaa0b46e43a34314ef73c166e542",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-0.bcmap",
+      "bytes": 317,
+      "sha256": "8c65be9d51a9f269a547dc12460707aaf4031ab67ebe8a2900f4b4cc6b3e450e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-1.bcmap",
+      "bytes": 371,
+      "sha256": "73152bc1a59cc594b414ac6068be48e5512b96ae85920c40e32a99269fdb0c04",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-2.bcmap",
+      "bytes": 376,
+      "sha256": "a1b8d353bdef9584c820464e8f1c9e2013d64ebf433cba0aa831dddf515818c2",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-3.bcmap",
+      "bytes": 401,
+      "sha256": "2ffc0c75c79fafde506163d3c08c390d183251009f3fbf6ae50d1167d14b9570",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-4.bcmap",
+      "bytes": 405,
+      "sha256": "98a1f470c878c6b9691a4d7aef776af8ac9b55f5587c9fafa00547f3bf655716",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-5.bcmap",
+      "bytes": 406,
+      "sha256": "ddd6e29955eb8cb545f2ebd09c628c3bbda5023256eda1b728f743c75fb77829",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-6.bcmap",
+      "bytes": 406,
+      "sha256": "317bb2db71e0e5b7b0c47b75de1da915c2e22f65f0c0861507f9ca7ba238f8a2",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-CNS1-UCS2.bcmap",
+      "bytes": 41193,
+      "sha256": "e665837f2197c6bd08cd8955ad4d6932cee2398e2e328b25b00e6bfb3bd72af9",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-GB1-0.bcmap",
+      "bytes": 217,
+      "sha256": "8b81cce8a11d510e505704953cfa4e4ab080c1a0cab991145a3512ee433946b9",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-GB1-1.bcmap",
+      "bytes": 250,
+      "sha256": "0426983081788ec7202703e71f1efa4b860f75b936994236010b39d89251a81e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-GB1-2.bcmap",
+      "bytes": 465,
+      "sha256": "e67b37a83b160ab3831306a71a605893b24454ee81ac9b6123bf2d3984d268d5",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-GB1-3.bcmap",
+      "bytes": 470,
+      "sha256": "aa299afc3e12a28726147305f191be28c7498078c8b182ece7886ac79cd99078",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-GB1-4.bcmap",
+      "bytes": 601,
+      "sha256": "8fbd7d74c2ddb1350c1cecce54a73fde3f5453093d4bed445283ec0033d2097f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-GB1-5.bcmap",
+      "bytes": 625,
+      "sha256": "c22cb2fcff24112fa31dab2111bdc51957006576d31aad5a25e67793ac01428c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-GB1-UCS2.bcmap",
+      "bytes": 33974,
+      "sha256": "20507620260c0c935c35afc1e70e5888aa7125d5ec7ffc03cef1959feb2c1641",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-0.bcmap",
+      "bytes": 225,
+      "sha256": "464f08905236f5703b1f5cf8358767c8b18e6bcc808840d081f1de2c7ab38134",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-1.bcmap",
+      "bytes": 226,
+      "sha256": "4c823848722187d1ffe75ae3f5f9126ccd2d7895a05fad14c919fb119e037008",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-2.bcmap",
+      "bytes": 233,
+      "sha256": "7810fb808e367e70429e90a9478fe6a3fdc3e214f25c7582ce9c2da6a242315c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-3.bcmap",
+      "bytes": 242,
+      "sha256": "84deb1828711ad3d390c9899c38abce1bf619d65ff7bf1a326ec95acc45f08f8",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-4.bcmap",
+      "bytes": 337,
+      "sha256": "3f8a4f974919c2b8bae5d10175ffa2673be140481e00840542c85d48ef184067",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-5.bcmap",
+      "bytes": 430,
+      "sha256": "1d3ce4ff28d977f8cf37a912ae4ec811f4175c3167b1ec0b2567feec3e79e1db",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-6.bcmap",
+      "bytes": 485,
+      "sha256": "5609797b9401b30be72ef9645da62a87829f058c3be4b5c623383119f584b1d9",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Japan1-UCS2.bcmap",
+      "bytes": 40951,
+      "sha256": "66c5d0dc4964f4093e77b194023f3a0f689324028ec8330e1e1d0570bcba7c2f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Korea1-0.bcmap",
+      "bytes": 241,
+      "sha256": "dfb8c3874f0e5a8c3acf597d2c12d2b63e90bc5e4f0fce990ec4c56077d80b32",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Korea1-1.bcmap",
+      "bytes": 386,
+      "sha256": "62f277b7b1c441c007797ae707d5c37258d029ce4661a2b911e2e1ee35e6adc1",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Korea1-2.bcmap",
+      "bytes": 391,
+      "sha256": "1d77068af462f96d7ad28ad7e7d43eef6423c685b479d7dc25ff5df38db0380d",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Adobe-Korea1-UCS2.bcmap",
+      "bytes": 23293,
+      "sha256": "857b723088be97255053562bfa41bd1075a7f7910d3bab59a0645c8bbc7060ff",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!B5-H.bcmap",
+      "bytes": 1086,
+      "sha256": "718ad0ffbef4c34f8f3f31292c462e519cd567a5511fc8b346c60010d64f4ef9",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!B5-V.bcmap",
+      "bytes": 142,
+      "sha256": "b5c37383517477620ced927b6b4ffd4f4cc6230d8051b5b46a21d6768e07f7d8",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!B5pc-H.bcmap",
+      "bytes": 1099,
+      "sha256": "bab6028aead1d6149400e904ab10cfd319082d826473ed4c582c8eeed920f17e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!B5pc-V.bcmap",
+      "bytes": 144,
+      "sha256": "41543142b9767f3b76133899fc8453282b01ad3c653acaeea42d78c5a7d08c63",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!CNS-EUC-H.bcmap",
+      "bytes": 1780,
+      "sha256": "e8f89cd61e6486b948205da46499d659ed0aed949b7095fd3c8e95ffe2b0e7a9",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!CNS-EUC-V.bcmap",
+      "bytes": 1920,
+      "sha256": "cae422bec2ac6dbe86bf921cec942bacd2d0b733ffcca5f91b3ba14e917025a0",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!CNS1-H.bcmap",
+      "bytes": 706,
+      "sha256": "e8487971ab20cd16f3de3e8ac56ec994b72b658ad113f2818239dfd5108f501a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!CNS1-V.bcmap",
+      "bytes": 143,
+      "sha256": "42df8076aaa7574505e7304af83a3323ec032c4177d64b1309db8c043d594a8a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!CNS2-H.bcmap",
+      "bytes": 504,
+      "sha256": "bc6024d274d440f0625c69e25f37036ef6cb6689432ceaa160d3432a2a716ca7",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!CNS2-V.bcmap",
+      "bytes": 93,
+      "sha256": "2e4f70a8afd23a121030fc2e5b5f3816e903b11e7ba8b8c09654b31c80399c38",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!ETHK-B5-H.bcmap",
+      "bytes": 4426,
+      "sha256": "d2f10fa519336bc4efcc7b6deb9604b75429946b40d82e311cb3a97a1994c89a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!ETHK-B5-V.bcmap",
+      "bytes": 158,
+      "sha256": "1fea3fd0d9f0f679f80505800851ef2e4131d81127e18c006938ffa2f4c8b247",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!ETen-B5-H.bcmap",
+      "bytes": 1125,
+      "sha256": "87ee6b3f5bfda5fe26fa35431264c7d73070d10dbbf398a75185d63ae322c18d",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!ETen-B5-V.bcmap",
+      "bytes": 158,
+      "sha256": "47dc0d2c21e3bde317947aec1675ceabc1d5460a60bf9c24334b8c407a17172c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!ETenms-B5-H.bcmap",
+      "bytes": 101,
+      "sha256": "d5f5a73da4173b7da9a3a20e16f26f9cd5d12deb1553409919e0cec6fd37fdee",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!ETenms-B5-V.bcmap",
+      "bytes": 172,
+      "sha256": "18252fca90f472f479af1bddd60d6ab51c8e1b55dcf6845951426504934543e0",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!EUC-H.bcmap",
+      "bytes": 578,
+      "sha256": "f9939cd57fccdc65c5d9f4c205fd497ebdbd283643308da5663801a8c1d9c595",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!EUC-V.bcmap",
+      "bytes": 170,
+      "sha256": "1283a50a706507c4436da83ede9ad7a4440be25378f2e96f6c81a430081426a3",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Ext-H.bcmap",
+      "bytes": 2536,
+      "sha256": "4000ed4e61a1c668ef453bbd0603cfa383defa793abd46a57ed870d7f527350b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Ext-RKSJ-H.bcmap",
+      "bytes": 2542,
+      "sha256": "e0d2f0df337660e73813238dd4a725f11f0621b90f3273857db253d0e7694caa",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Ext-RKSJ-V.bcmap",
+      "bytes": 218,
+      "sha256": "f617a22b6d67febb187990952006c91a9f5a4db21155d268c656252d0c21985d",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Ext-V.bcmap",
+      "bytes": 215,
+      "sha256": "c2087fb845a9e3acea0c2922cd40e6af67e11957bec74dcd597f1285edd490ce",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GB-EUC-H.bcmap",
+      "bytes": 549,
+      "sha256": "928bad06fd84a48f5ba7150d7716609119fb660f2aaa73eccad81ddab9b9d203",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GB-EUC-V.bcmap",
+      "bytes": 179,
+      "sha256": "a9ad88ac2479da529b16dc48abc5952332e27bc355335f91df5729a587533324",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GB-H.bcmap",
+      "bytes": 528,
+      "sha256": "1018c777a8910b5bb46d7d54a4aee9d51ca5cff8addb2b41c969d9101cb3fd1c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GB-V.bcmap",
+      "bytes": 175,
+      "sha256": "0b96789143c0bbf9f1641ae7165b3456dccd14dabffcbb0bd654d5bf6f94f863",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBK-EUC-H.bcmap",
+      "bytes": 14692,
+      "sha256": "2103fed28650ede096a2281104a1a8a4304dae0db414342c636867522307123b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBK-EUC-V.bcmap",
+      "bytes": 180,
+      "sha256": "a7fd35dd14d9dbdb955f34e6c0630618b6620dfd09d4283b2f65a65ce77fcaea",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBK2K-H.bcmap",
+      "bytes": 19662,
+      "sha256": "3d919ae72af16c5cc6846ec87a4326a9f125e493c59d3628429d35c2c95fe8c4",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBK2K-V.bcmap",
+      "bytes": 219,
+      "sha256": "b927fdfd595c07ce9158bf2ec13f4641b2e83b01c70989dadfabd6ed7c6ac2dc",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBKp-EUC-H.bcmap",
+      "bytes": 14686,
+      "sha256": "d15ebd8e81fb4fe8a244f1b1e877922e03500ac69eddf5001093e502430451d2",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBKp-EUC-V.bcmap",
+      "bytes": 181,
+      "sha256": "fdc736d46e642625dccc8ad8c59f2c69fc7db7a13f2e799c6c6b779e707bb97a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBT-EUC-H.bcmap",
+      "bytes": 7290,
+      "sha256": "dc5f44e48a39f3367ae28665027d8ab1d8cedb5a9dcc5068a900acd6709f60f9",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBT-EUC-V.bcmap",
+      "bytes": 180,
+      "sha256": "a1ad24e63653b8aa388c18fa5e498f007564e43dde699a9f91ccb4645c999be8",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBT-H.bcmap",
+      "bytes": 7269,
+      "sha256": "8afda745a505763f3ff54c8126eeb48ef376ea9ed07d9f42ff9a22c5c547ec57",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBT-V.bcmap",
+      "bytes": 176,
+      "sha256": "cdc2ec5c3c7c7033290c9a8894878202f08674eb9b1ae7d36218430326768771",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBTpc-EUC-H.bcmap",
+      "bytes": 7298,
+      "sha256": "7b23e2f7bfdb6c918f567b7324bf858f398bd8cd5f268d74ece19a3c91bf4f32",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBTpc-EUC-V.bcmap",
+      "bytes": 182,
+      "sha256": "d7a1b13ead9ab511cf2cd01de6ce8b02aa8e8767e84895337d7a3b67f039f93b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBpc-EUC-H.bcmap",
+      "bytes": 557,
+      "sha256": "3c4a4eb82f05abe51f6650985c630e180438bfdd491318f5d20d2ec29236e1c3",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!GBpc-EUC-V.bcmap",
+      "bytes": 181,
+      "sha256": "215bdfa2842705624b4cf4cd29b8e3c720f1e192365e0305c11030a424c84d7c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!H.bcmap",
+      "bytes": 553,
+      "sha256": "a0233e21047ec00b852125b243cbcf30abee511155b6d8159c24f944384bc9ee",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKdla-B5-H.bcmap",
+      "bytes": 2654,
+      "sha256": "5242bce18fb13ab4cc59b146a03eba36e4ce42667eeff09e10981a9d2aa4996b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKdla-B5-V.bcmap",
+      "bytes": 148,
+      "sha256": "2e0537f786c0791d41a925f72bad2d4e7268aa6cbf15a1400a722672cec38e2c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKdlb-B5-H.bcmap",
+      "bytes": 2414,
+      "sha256": "fdc8159984bf5dbe475c0d5dfcb621ecee4dea07c38c668bd77f4c679e23b9b3",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKdlb-B5-V.bcmap",
+      "bytes": 148,
+      "sha256": "b249eb9dcb915ab45057c5d4d7aa55ef88d0efbb092af6bae0b2d4705d139abf",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKgccs-B5-H.bcmap",
+      "bytes": 2292,
+      "sha256": "ab64c7fc5e9b2e97750cc4f269b0da14fd8649e49151b7598c8df86599bac591",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKgccs-B5-V.bcmap",
+      "bytes": 149,
+      "sha256": "02ebdf7cdffb5395fb21091cd58a013a18ae5388922822f9dc6292ef16b98956",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKm314-B5-H.bcmap",
+      "bytes": 1772,
+      "sha256": "bfd8bbde6b36a9da4c1c902c74121a30d9807a7079a00eeea218be6adc223cef",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKm314-B5-V.bcmap",
+      "bytes": 149,
+      "sha256": "2a64a815cfb6fdd480674a868762e3d161fda17543b20c9209978559f0667164",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKm471-B5-H.bcmap",
+      "bytes": 2171,
+      "sha256": "49d7c037758826b5b6c0fa329c35bbf25d3943197754e72ecd30c6fb04d745e6",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKm471-B5-V.bcmap",
+      "bytes": 149,
+      "sha256": "be24c109e78aa4fe3c1f27d30aab3ed0741e783fa1b6b6c2719741072b54b132",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKscs-B5-H.bcmap",
+      "bytes": 4437,
+      "sha256": "08599378f41d96b40537adef6e6edcc4a787bc63f5accf47c026df4905a13914",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!HKscs-B5-V.bcmap",
+      "bytes": 159,
+      "sha256": "d073542b7dad1c4cbf01c1af5f0cd13218d1281a491956e310c55702fc8705c4",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Hankaku.bcmap",
+      "bytes": 132,
+      "sha256": "b454701f7aecd7856769016dfd04ca64280a060f2c67a2466d50b4395d24974e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Hiragana.bcmap",
+      "bytes": 124,
+      "sha256": "2ed669394756dd9458651cd9995ab29ab691ecb7686659003306cdf22767a414",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSC-EUC-H.bcmap",
+      "bytes": 1848,
+      "sha256": "6784e16dbc5861c036c23d3e55f0d4ba0975a3e464da0ee8e49bcfff0be070c4",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSC-EUC-V.bcmap",
+      "bytes": 164,
+      "sha256": "fdb36bad85e9924823d49db374067988e024cf80fc894711f2c9178951cbbe95",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSC-H.bcmap",
+      "bytes": 1831,
+      "sha256": "c1f6d61f1d3304fd539a65ae72624fa567ecc3853bf52e283958a7a2515b3eee",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSC-Johab-H.bcmap",
+      "bytes": 16791,
+      "sha256": "939993d213f68db763bf156217c217ae23af082b91a0eacecf3d11eb4ff8ef8c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSC-Johab-V.bcmap",
+      "bytes": 166,
+      "sha256": "5d61967aac0e666def721e8b8d0fed8f95a879a14f2e76ce516c3d11c621e519",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSC-V.bcmap",
+      "bytes": 160,
+      "sha256": "d7da5afd9f1fe74816d79c9325f0139a4efb6438664ebfdf9a7aa92f3034360f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSCms-UHC-H.bcmap",
+      "bytes": 2787,
+      "sha256": "5b70d8f6a4fa9e2283dc649f0ff95d906d56efbee50a20e8d2faec3a8fed078e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSCms-UHC-HW-H.bcmap",
+      "bytes": 2789,
+      "sha256": "a5e6ba22aceb02fdedee11bfb9ed138463d89e85b87810b9f075b469d936f8ec",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSCms-UHC-HW-V.bcmap",
+      "bytes": 169,
+      "sha256": "890332a6a26880d463a12f2a6ff048bf9cf7e45077cfb1ca8815b89baa7bf411",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSCms-UHC-V.bcmap",
+      "bytes": 166,
+      "sha256": "1631b531c9a40c8cbe24c2317dba107362e49fa6e18af620414d627c111d570c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSCpc-EUC-H.bcmap",
+      "bytes": 2024,
+      "sha256": "709480682c55cedbb0124b9960d78e28febeee0df2e34607d61aac6601647ec7",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!KSCpc-EUC-V.bcmap",
+      "bytes": 166,
+      "sha256": "031707887d6fc2378a36cdb6775334fd7a236c3f95048d8436abf43fe26fc49d",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Katakana.bcmap",
+      "bytes": 100,
+      "sha256": "3b6ca6642fbf8822da00d5e58a8aa275216d5c32dbf2bd73e934197fc9fc5c53",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!LICENSE",
+      "bytes": 2080,
+      "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!NWP-H.bcmap",
+      "bytes": 2765,
+      "sha256": "286c6c9e335da330928a01edc3c97a3a623f1f7f3c42762b0a7dc2f651b1a78f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!NWP-V.bcmap",
+      "bytes": 252,
+      "sha256": "3a75fb7b59adfb172710758c425d8ac6c93fd5360a64dd4afd5dd04e60ab4b4d",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!RKSJ-H.bcmap",
+      "bytes": 534,
+      "sha256": "a70de61a22a898f693f02cc011c3e3cff2e10aaa7cddb4661e456a21ae859f78",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!RKSJ-V.bcmap",
+      "bytes": 170,
+      "sha256": "68c1a64506471a524ea5cfc3b3a9f8f70031989a6bd95427b1351f33ccf50b06",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!Roman.bcmap",
+      "bytes": 96,
+      "sha256": "1c6b3ef9d9e5cb1aa329142ce9414b90f9b6d7f9182a2a9e927378dab8f0d43f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UCS2-H.bcmap",
+      "bytes": 48280,
+      "sha256": "779428116752f34e2490a1941d24e4634c71e3c22d053b811d2090ae2fb3c704",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UCS2-V.bcmap",
+      "bytes": 156,
+      "sha256": "1e5cc184b850ea44abc2df8ae5674279df668e8edf5e2a1a2ea2bd77adbd280f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UTF16-H.bcmap",
+      "bytes": 50419,
+      "sha256": "32ff139b3c7b91d6ad25f994701f3ce7b242906022c418fd73e6493fc228bfe5",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UTF16-V.bcmap",
+      "bytes": 156,
+      "sha256": "278eb1e68d1a236c60ef59472cf0176ee0d45f364285e76ca12419a08d46fb9a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UTF32-H.bcmap",
+      "bytes": 52679,
+      "sha256": "bf26eb67fe19ee5ba915799e80ca72408400aa8342fdf6a244a4f44de8f97336",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UTF32-V.bcmap",
+      "bytes": 160,
+      "sha256": "f7da3caf83ceb1cb37936fa10700d9ba6e9c3f72c5bc9724e3ac79bff0c0179e",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UTF8-H.bcmap",
+      "bytes": 53629,
+      "sha256": "2f2a742bcd1a84a148a4a518b9eed51a8f9c6ca5ed3bc5e2e41fff97de5dc2d8",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniCNS-UTF8-V.bcmap",
+      "bytes": 157,
+      "sha256": "b7c3f10780a8c62dd1c8ff6c30dc1e4e23b6cdc87c3a96fcd514cc98ffd3af9d",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UCS2-H.bcmap",
+      "bytes": 43366,
+      "sha256": "9201569b402e81ad8860650bd86350c4fa28e5dd5971f05fcacaf40f51de18ed",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UCS2-V.bcmap",
+      "bytes": 193,
+      "sha256": "f10282335e4d64203bc2a653a3a47d745ec76c8ae04549f4d50180c1899be216",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UTF16-H.bcmap",
+      "bytes": 44086,
+      "sha256": "386fd39581245c034da016a92d23f3df1117d169f996100050b264fc09a84e35",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UTF16-V.bcmap",
+      "bytes": 178,
+      "sha256": "0473cfbba612b92dd9918f0ff8aee9112897c48e0ffdc0eb82da3144ed8ea84a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UTF32-H.bcmap",
+      "bytes": 45738,
+      "sha256": "f48a145dc4e3ed1dca1dde7111716a72306a2a4191ab05c6bae3a5c3a961cd2f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UTF32-V.bcmap",
+      "bytes": 182,
+      "sha256": "106acc49b7118bdef944e32107b4f348238f3929a0a15d3b7aab7b9101535993",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UTF8-H.bcmap",
+      "bytes": 46837,
+      "sha256": "f217b439c80ee5fa1bc2cf6d1defcc319f8d84483d166a00ee199e05a68588df",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniGB-UTF8-V.bcmap",
+      "bytes": 181,
+      "sha256": "a64df947632878eacc532fa193c735c92a383b7d66e6f8374ac193af7c64fc63",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UCS2-H.bcmap",
+      "bytes": 25439,
+      "sha256": "ad2352f40870880fbf7f8ee5abadff743fbd025fbf9830b8ada472d1c5e4da0b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UCS2-HW-H.bcmap",
+      "bytes": 119,
+      "sha256": "16e87edca954177c0881c874859d6783220925d821b5cdfb8755b61ebd93f9ce",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UCS2-HW-V.bcmap",
+      "bytes": 680,
+      "sha256": "1973457e2c0192819947e56068625b34fb9a72ecc8a476ce6d7eaae5f73e2e5c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UCS2-V.bcmap",
+      "bytes": 664,
+      "sha256": "42a133d8e2ce9dd6d2288018e01592d2bf2435b326d39b94ea0b6e6a44ac33d3",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UTF16-H.bcmap",
+      "bytes": 39443,
+      "sha256": "f6a89c5688978548c83fcee990e205bc63c74274d5c69b49032a3bd4c49a05ee",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UTF16-V.bcmap",
+      "bytes": 643,
+      "sha256": "c67126fc7c73850855186bb0d6482ac0a365057e0b58778c4ab9f234683fef53",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UTF32-H.bcmap",
+      "bytes": 40539,
+      "sha256": "96195950ce0fe24443d8eb426fa6b88534ec421d7bef9046f0b2362809cfba73",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UTF32-V.bcmap",
+      "bytes": 677,
+      "sha256": "ed4dafda402bdd19c4d5d8bf2ab41473c0f86f384552b4c7b963d6627daedeb1",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UTF8-H.bcmap",
+      "bytes": 41695,
+      "sha256": "798fb0bf06ab0788d1f6a91c2db7de581612eef03c628f10e8f7ecd8f70ab448",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS-UTF8-V.bcmap",
+      "bytes": 678,
+      "sha256": "1021611424f913b2df0bfdbe94bd327c04e224ec89d8e821c6501ea3d21f4265",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS2004-UTF16-H.bcmap",
+      "bytes": 39534,
+      "sha256": "710a32d7cb43fd6bd9dbf30da5971f8c941590f74441e208d852c2be0e74cc97",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS2004-UTF16-V.bcmap",
+      "bytes": 647,
+      "sha256": "3b149aff5c5707b57fb3215d1775852c8b1f413ec0f679ea628f25cf87fe098d",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS2004-UTF32-H.bcmap",
+      "bytes": 40630,
+      "sha256": "8d2658e18741af7937d586a57c89729a6fec0d86121197c1f8518aa58b29cdfb",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS2004-UTF32-V.bcmap",
+      "bytes": 681,
+      "sha256": "6dd475782f2897648a683c48b2fa015a15b8f06856760bddc8a17a63f418bacb",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS2004-UTF8-H.bcmap",
+      "bytes": 41779,
+      "sha256": "691c614ce432b3e62486efb54e5c84c6da5afe9b51b21253bde4758feb484183",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJIS2004-UTF8-V.bcmap",
+      "bytes": 682,
+      "sha256": "40a8c7ea2d46711c5f78fc9a878a7db68b1543ba5cd60ecf14f519a2deb829b7",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJISPro-UCS2-HW-V.bcmap",
+      "bytes": 705,
+      "sha256": "6826f94d789d7bf1960668c1c5819c34c9585c1b23152fbc19ee81c7df08524b",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJISPro-UCS2-V.bcmap",
+      "bytes": 689,
+      "sha256": "493de9fd1a08f7946065d8ab58f0c3c9fe489f5a0f109f2d05a3169b4bd5789f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJISPro-UTF8-V.bcmap",
+      "bytes": 726,
+      "sha256": "6181d382cf736c5e09492e8be9f26f31fa25b7462253f23ab16646af432cad81",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJISX0213-UTF32-H.bcmap",
+      "bytes": 40517,
+      "sha256": "692044e1fb33445668632bc9fe7386805c624864be1ddeb29d65bb0c99fc630c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJISX0213-UTF32-V.bcmap",
+      "bytes": 684,
+      "sha256": "dd54e16ca7bffb3a886242549b2bf7d78a277087f7c60d2636f118c21a5b0646",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJISX02132004-UTF32-H.bcmap",
+      "bytes": 40608,
+      "sha256": "f80ea5a989be30ccda5a8804baef6d3b4b044d2b339bf8b31c671b2466171cf6",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniJISX02132004-UTF32-V.bcmap",
+      "bytes": 688,
+      "sha256": "94c22bd99e771c5fbe0dd8dc39850570d4db0075074aca13e272813edd7cc57f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UCS2-H.bcmap",
+      "bytes": 25783,
+      "sha256": "a1081396ab4adb6f4a5b6c15f896963c244c1c9bcb65ce5616d06096a1b9811c",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UCS2-V.bcmap",
+      "bytes": 178,
+      "sha256": "6cab547431958fbdc1d401d06ebd4dd61a73f5509a10f974df32bcbca11a2e43",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UTF16-H.bcmap",
+      "bytes": 26327,
+      "sha256": "42d35b396286499dfae1737a07adb3a64500df37b426580bfb1d3ea872938519",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UTF16-V.bcmap",
+      "bytes": 164,
+      "sha256": "5bdb7390c80dcc136cb47d41dc7460082560969c17322ee739fe3020fb642410",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UTF32-H.bcmap",
+      "bytes": 26451,
+      "sha256": "3a01ec51ed1b828101351e337ffb8250abe11880032e5210f881170fed2588de",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UTF32-V.bcmap",
+      "bytes": 168,
+      "sha256": "dfda895eceaed081af030dbbb962b49629eea817fc3c02bae15db93d0c68acd7",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UTF8-H.bcmap",
+      "bytes": 27790,
+      "sha256": "3fac9c65145f72d7d42157a3b9c5ed6904632184e6a0888f2b828699afd2002f",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!UniKS-UTF8-V.bcmap",
+      "bytes": 169,
+      "sha256": "9ecc6cf30dd354b9778ddba163b6cc7302b087ce9f39d1ba73472d2b75ed13ca",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!V.bcmap",
+      "bytes": 166,
+      "sha256": "b9ad1c0c09ff14bca52f9a28a9767eb857ad0e8946e64ba14c7387a7eb69866a",
+      "component": "adobe-cmaps-bsd-3-clause"
+    },
+    {
+      "path": "vendor/pdfjs/cmaps.zip!WP-Symbol.bcmap",
+      "bytes": 179,
+      "sha256": "543923bead225732aba30976690ee89095a19628277b5863efecc2c728d5d7bf",
+      "component": "adobe-cmaps-bsd-3-clause"
     },
     {
       "path": "vendor/pdfjs/pdf.mjs",

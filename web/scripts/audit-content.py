@@ -38,6 +38,7 @@ def component(path):
     if path.startswith('vendor/emulatorjs/cores/') or re.match(r'sources/(retroarch|fceumm|snes9x|genesis_plus_gx|ejs-build)', path): return 'retired-core-path-requires-review'
     if path.startswith(('sources/nds','sources/desmume2015','cores/nds/')): return 'source-built-nds-core'
     if path.startswith('sources/libretro') or path.startswith(('cores/nes/','cores/snes/','cores/md/')): return 'source-built-libretro-cores'
+    if path in {'vendor/pdfjs/cmaps.zip', 'licenses/PDFjs-CMaps-Adobe.txt'}: return 'adobe-cmaps-bsd-3-clause'
     if path.startswith('vendor/pdfjs/') or path.startswith('sources/pdfjs'): return 'pdfjs-apache-2.0'
     if path.startswith('vendor/emulatorjs/'): return 'emulatorjs-modified-ui'
     if path.startswith('sources/celio-web-transport') or path in {'src/link/room-link.js', 'src/link/direct-link.js', 'src/link/celio-serial.js'}: return 'celio-web-transport-mpl-2.0'

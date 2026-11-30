@@ -217,3 +217,15 @@ native editor code or artwork are not copied or bundled. The square crop matches
 the Web library's existing square covers, rather than asserting that ManicEMU
 requires a square crop. The editor supports drag, pinch, a zoom slider and keyboard
 positioning, with explicit save/cancel and local-only image processing.
+
+## Shader preview (reviewed 2026-11-30)
+
+The independent preview and active selection follow ManicEMU's
+[shader list](https://github.com/Manic-EMU/ManicEMU/blob/main/ManicEmu/ManicEmu/Sources/Business/Shaders/Views/ShaderLIstView.swift)
+and [preview view](https://github.com/Manic-EMU/ManicEMU/blob/main/ManicEmu/ManicEmu/Sources/Business/Shaders/Views/ShaderPreviewView.swift).
+PalmoEMU uses its own video renderer, the paused frame during play and an original pixel landscape in settings.
+
+## Library, speed shortcuts and PDF manuals (reviewed 2026-12-01)
+
+The reference is [ManicEMU at 5840a80](https://github.com/Manic-EMU/ManicEMU/tree/5840a80d333753c22038420da5c111a7fa9103a4/ManicEmu/ManicEmu/Sources/Business).
+The Web implementations draw on the hold action in `Play/Views/ShortcutButtonContainerView.swift`, the column choices in `Settings/Views/GameListStyleCollectionViewCell.swift`, and cover holds and section navigation in `Games/Views/GameListView.swift`. The state selection gesture follows `GameInfo/VIews/SaveStateListView.swift`. The enlarged state image uses PalmoEMU's stored screenshot. `Games/Views/GameplayManualsView.swift` provided the reference for remembering a PDF page and zoom per game. The browser reader uses local IndexedDB storage and PDF.js.

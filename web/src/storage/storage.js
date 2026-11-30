@@ -174,6 +174,48 @@ async function removeSkin(id){const db=await database;return new Promise((resolv
  tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||new Error(tr('スキンを削除できませんでした。')));tx.onerror=()=>{};
 });}
 async function removeGame(id){return removeGames([id]);}
+// Keep manuals out of library reads and save exports. Moving between pages
+// writes only the reading position; the PDF Blob uses its own catalogue key.
+const manualInfoPrefix='\u0001palmo-manual-info:',manualFilePrefix='\u0001palmo-manual-file:';
+export const anyGameManual=()=>has('coverCatalogs',IDBKeyRange.bound(manualInfoPrefix,manualInfoPrefix+'\uffff'));
+export async function readGameManual(id){
+ const handle=await database;
+ return new Promise((resolve,reject)=>{
+  const tx=handle.transaction('coverCatalogs'),catalog=tx.objectStore('coverCatalogs');
+  const info=catalog.get(manualInfoPrefix+id),file=catalog.get(manualFilePrefix+id);
+  tx.oncomplete=()=>resolve({info:info.result,file:file.result});
+  tx.onabort=()=>reject(tx.error);
+ });
+}
+export const writeGameManual=guardUpdateTask(async(id,expectedRevision,info,file)=>{
+ const handle=await database;
+ return new Promise((resolve,reject)=>{
+  const tx=write(handle,['library','coverCatalogs']),catalog=tx.objectStore('coverCatalogs');
+  const game=tx.objectStore('library').count(id),previous=catalog.get(manualInfoPrefix+id);
+  let failure;
+  previous.onsuccess=()=>{
+   if(!game.result)failure=Error(tr('ゲームが見つかりません。'));
+   else if(previous.result?.revision!==expectedRevision)failure=Error(tr('PDFが変更されました。開き直してください。'));
+   if(failure){tx.abort();return;}
+   if(!info){catalog.delete(manualInfoPrefix+id);catalog.delete(manualFilePrefix+id);return;}
+   catalog.put(info,manualInfoPrefix+id);
+   if(file)catalog.put(file,manualFilePrefix+id);
+  };
+  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure||tx.error);
+ });
+});
+function inheritGameManual(tx,sourceId,targetId){
+ const catalog=tx.objectStore('coverCatalogs'),target=catalog.get(manualInfoPrefix+targetId);
+ target.onsuccess=()=>{
+  if(target.result)return;
+  const info=catalog.get(manualInfoPrefix+sourceId);
+  info.onsuccess=()=>{
+   if(!info.result)return;
+   const file=catalog.get(manualFilePrefix+sourceId);
+   file.onsuccess=()=>{if(file.result){catalog.put(info.result,manualInfoPrefix+targetId);catalog.put(file.result,manualFilePrefix+targetId);}};
+  };
+ };
+}
 async function removeGames(ids){
  ids=libraryIds(ids).sort();
  if(!navigator.locks)throw Error(tr('保存を保護するため、最新版のブラウザを使用してください。'));
@@ -202,6 +244,8 @@ async function deleteGames(ids){const db=await database;return new Promise((reso
   rememberPlayRecord(tx,request.result);
   if(--pending)return;
   for(const selected of ids){
+   tx.objectStore('coverCatalogs').delete(manualInfoPrefix+selected);
+   tx.objectStore('coverCatalogs').delete(manualFilePrefix+selected);
    saveStore(tx,'coverCatalogs').delete(romUpdateMetadataPrefix+selected);
    tx.objectStore('coverCatalogs').delete(IDBKeyRange.bound(saveRescuePrefix+selected+':',saveRescuePrefix+selected+':\uffff'));
    for(const name of ['library','roms','saves','backups','archives','recoveries','sessions']){const store=indexedSaveStores.has(name)?saveStore(tx,name):tx.objectStore(name);store.delete(selected);if(name!=='library'&&name!=='roms')store.delete(IDBKeyRange.bound(selected+'@',selected+'@\uffff'));}
@@ -525,6 +569,7 @@ async function commitGameROMUpdate({source,game,rom,save,targetSave=save,migrati
    if(!targetSave?.bytes?.length||targetSave.bytes.length>coreFor(result).maxSave)throw Error(tr('セーブファイルのサイズを確認してください。'));
    if(migration)result.romUpdate.migration=migration;
    tx.objectStore('library').put(result,result.id);tx.objectStore('roms').put(rom,result.id);rememberPlayRecord(tx,result,{restore:true});
+   inheritGameManual(tx,source.id,result.id);
    saveStore(tx,'saves').add({...targetSave},saveKey(result));
    saveStore(tx,'coverCatalogs').add({sourceId:source.id,targetId:result.id,sourceName:source.name,system:source.system,coreKey:coreFor(source).key,save,at:result.romUpdate.at},romUpdateMetadataPrefix+result.id);
   }catch(e){abort(e);}};

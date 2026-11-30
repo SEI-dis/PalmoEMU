@@ -1,6 +1,84 @@
 {
   "releases": [
     {
+      "version": "0.3.44",
+      "date": "2026-12-01",
+      "changes": [
+        "映像フィルターの一覧にプレビューを追加しました。目のアイコンで見比べて、使いたいフィルターを選べます。",
+        "ゲームごとに説明書や攻略PDFを登録できます。次に開くと、前回のページと倍率で読めます。",
+        "倍速ボタンを長押ししている間だけ2倍速になり、離すと元の速度に戻ります。",
+        "ライブラリのカバーを自動または2〜5列で表示できます。クイックスタートがオンでも、カバーを長押しするとゲーム詳細が開きます。",
+        "セーブステートの画像をタップすると、読み込む前に拡大して確認できます。長押しすると、そのステートを選んだ状態で編集画面が開きます。",
+        "起動に必要なファイルを読み込めないとき、アプリの更新画面を開けるようにしました。"
+      ],
+      "translations": {
+        "zh-Hans": [
+          "点按眼睛图标即可预览并比较画面滤镜，再选择要使用的滤镜。",
+          "每个游戏都可以添加一本 PDF 说明书或攻略。再次打开时会保留上次的页码和缩放比例。",
+          "按住倍速按钮时以 2 倍速运行，松开后恢复之前的速度。",
+          "游戏库封面可自动排列，也可设为 2 至 5 列。即使开启了快速启动，长按封面也能打开游戏详情。",
+          "点按即时存档的图片，可在读取前放大查看。长按图片会进入编辑模式，并选中该即时存档。",
+          "如果启动所需的文件无法加载，可以打开应用更新页面。"
+        ],
+        "zh-Hant": [
+          "點一下眼睛圖示即可預覽並比較畫面濾鏡，再選擇要使用的濾鏡。",
+          "每個遊戲都可以加入一本 PDF 說明書或攻略。再次開啟時會保留上次的頁碼和縮放比例。",
+          "按住倍速按鈕時以 2 倍速執行，放開後恢復原本的速度。",
+          "遊戲庫封面可自動排列，也可設為每列 2 至 5 張。即使開啟快速啟動，長按封面也能開啟遊戲詳情。",
+          "點一下即時存檔的圖片，即可在讀取前放大查看。長按圖片會進入編輯模式，並選取該即時存檔。",
+          "如果無法載入啟動所需的檔案，可以開啟應用程式更新畫面。"
+        ],
+        "ko": [
+          "눈 아이콘을 눌러 비디오 필터를 미리 보고 비교한 뒤 사용할 필터를 선택할 수 있습니다.",
+          "게임마다 설명서나 공략집 PDF를 등록할 수 있습니다. 다시 열면 마지막으로 본 페이지와 확대 비율이 유지됩니다.",
+          "배속 버튼을 누르고 있는 동안만 2배속으로 실행되며, 손을 떼면 이전 속도로 돌아갑니다.",
+          "라이브러리의 표지 열 수를 자동 또는 2~5열로 설정할 수 있습니다. 빠른 시작을 켜도 표지를 길게 누르면 게임 상세 정보가 열립니다.",
+          "세이브 스테이트 이미지를 누르면 불러오기 전에 확대해 볼 수 있습니다. 길게 누르면 해당 스테이트가 선택된 상태로 편집 화면이 열립니다.",
+          "시작에 필요한 파일을 불러올 수 없을 때 앱 업데이트 화면을 열 수 있습니다."
+        ],
+        "es": [
+          "Toca el icono del ojo para comparar los filtros de vídeo antes de elegir uno.",
+          "Añade un manual o una guía en PDF a cada juego. Al abrirlo de nuevo, se conservan la página y el nivel de zoom.",
+          "Mantén pulsado el botón de velocidad para jugar a 2×. Al soltarlo, volverás a la velocidad anterior.",
+          "Elige el número de columnas de carátulas de la biblioteca: automático o de 2 a 5. Mantén pulsada una carátula para ver los detalles del juego, incluso con el inicio rápido activado.",
+          "Toca la imagen de un estado guardado para ampliarla antes de cargarlo. Mantenla pulsada para abrir el modo de edición con ese estado seleccionado.",
+          "Si no se pueden cargar los archivos necesarios para iniciar la aplicación, puedes abrir la pantalla de actualización."
+        ],
+        "fr": [
+          "Touchez l’icône en forme d’œil pour comparer les filtres vidéo avant d’en choisir un.",
+          "Ajoutez un manuel ou un guide PDF à chaque jeu. À la prochaine ouverture, vous retrouverez la même page et le même niveau de zoom.",
+          "Maintenez le bouton de vitesse enfoncé pour jouer à 2×. Relâchez-le pour revenir à la vitesse précédente.",
+          "Laissez la bibliothèque ajuster le nombre de colonnes de jaquettes ou choisissez-en 2 à 5. Un appui long sur une jaquette ouvre la fiche du jeu, même en démarrage rapide.",
+          "Touchez l’image d’un état de sauvegarde pour l’agrandir avant de le charger. Un appui long ouvre le mode de modification avec cet état sélectionné.",
+          "Si les fichiers nécessaires au démarrage ne se chargent pas, vous pouvez ouvrir l’écran de mise à jour de l’application."
+        ],
+        "de": [
+          "Über das Augensymbol kannst du Bildfilter in der Vorschau vergleichen und anschließend einen auswählen.",
+          "Hinterlege für jedes Spiel ein Handbuch oder eine Spielhilfe als PDF. Beim nächsten Öffnen bleiben die zuletzt gelesene Seite und die Zoomstufe erhalten.",
+          "Halte die Tempotaste gedrückt, um mit doppelter Geschwindigkeit zu spielen. Beim Loslassen gilt wieder das vorherige Tempo.",
+          "Die Bibliothek kann die Spaltenzahl für Cover automatisch festlegen. Du kannst auch 2 bis 5 Spalten wählen. Halte ein Cover gedrückt, um die Spieldetails zu öffnen, auch bei aktivem Schnellstart.",
+          "Tippe auf das Bild eines Savestates, um es vor dem Laden zu vergrößern. Halte es gedrückt, um den Bearbeitungsmodus zu öffnen. Der Savestate ist dann bereits ausgewählt.",
+          "Wenn die zum Starten benötigten Dateien nicht geladen werden können, lässt sich die Seite für das App-Update öffnen."
+        ],
+        "pt": [
+          "Toque no ícone de olho para comparar os filtros de vídeo antes de escolher qual usar.",
+          "Adicione um manual ou guia em PDF a cada jogo. Ao abrir o PDF de novo, você volta à mesma página com o mesmo nível de zoom.",
+          "Mantenha o botão de velocidade pressionado para jogar a 2×. Solte para voltar à velocidade anterior.",
+          "Deixe a biblioteca ajustar o número de colunas de capas ou escolha de 2 a 5 colunas. Mantenha uma capa pressionada para abrir os detalhes do jogo, mesmo com o início rápido ativado.",
+          "Toque na imagem de um estado salvo para ampliá-la antes de carregar o estado. Mantenha a imagem pressionada para abrir o modo de edição com esse estado selecionado.",
+          "Se os arquivos necessários para iniciar o app não carregarem, você poderá abrir a tela de atualização."
+        ]
+      },
+      "changesEn": [
+        "Preview video filters with the eye icon, then select the one you want to use.",
+        "Add a PDF manual or guide to each game. Reopen it at the same page and zoom level.",
+        "Hold the speed button for 2× speed. Release it to return to your previous speed.",
+        "Set library covers to Auto or choose 2–5 columns. Hold a cover to open game details even with Quick start enabled.",
+        "Tap a save state image to enlarge it before loading. Hold the image to open edit mode with that state selected.",
+        "If the app can’t load the files it needs to start, you can open the app update screen."
+      ]
+    },
+    {
       "version": "0.3.43",
       "date": "2026-11-25",
       "changes": [

@@ -1,6 +1,6 @@
 {
   "name": "palmoemu",
-  "version": "0.3.43",
+  "version": "0.3.44",
   "private": true,
   "scripts": {
     "dev": "node scripts/develop.mjs",
@@ -70,6 +70,7 @@
     "test:rom-import": "node tests/rom-import.cjs",
     "test:diagnostics": "node tests/diagnostics.cjs",
     "test:game-preferences": "node tests/game-preferences.cjs",
+    "test:game-manual": "node tests/game-manual.cjs",
     "test:input-controls": "node tests/input-controls.cjs",
     "test:rewind": "node tests/rewind.cjs",
     "test:backup": "node tests/backup.cjs",

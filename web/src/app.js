@@ -18,6 +18,7 @@ const screenAwake=createScreenAwake();
 import {createInputControls} from './input/input-controls.js';
 import {createInputControlsView} from './views/input-controls.js';
 import {holdStartupInputs} from './input/startup-input.js';
+import {bindSpeedButton} from './input/speed-button.js';
 import {applyPendingBackupSettings} from './storage/backup.js';
 import {createBackupView} from './views/backup.js';
 import {createFileExport} from './components/file-export.js';
@@ -35,7 +36,7 @@ import {createCore} from './core/core-factory.js';
 import {prepareGameAudio} from './core/audio-activation.js';
 import {showCoreLoadFailure} from './views/core-load-failure.js';
 import {coreFor,saveKey,cheatsFor,linkModes} from './core/core-registry.js';
-import {videoFilters} from './rendering/video.js';
+import {filterPickerControl,openFilterPicker} from './components/filter-picker.js';
 import {setupOffline,offlineStatus} from './updates/offline.js';
 import {offlineGamePlan} from './updates/offline-plan.js';
 import {startAutoUpdates} from './updates/auto-update.js';
@@ -109,6 +110,8 @@ const skinSettings=createSkinSettings({runtime,settings,setPause,sheet,applySett
 const rewindSession=createRewindSession({getState:()=>({paused,linked:!!link||linkStarting,exiting,hidden:document.hidden}),setPause,waitForSaves:()=>protection.queue,toast,error});
 const keybits={a:0,b:1,select:2,start:3,right:4,left:5,up:6,down:7,r:8,r1:8,l:9,l1:9,x:10,y:11,c:12,z:13};
 const pressed=new Map(),skinPointers=createSkinPointers();
+let speedHeld=false;
+const cancelSpeedButton=bindSpeedButton($('#boost'),skinPointers,{enabled:canChangeSpeed,cycle:cycleSpeed,hold:active=>{speedHeld=active;syncSpeed();}});
 const inputControls=createInputControls({settings,keybits,pressed,updateKeys,
  getState:()=>({system:current?.system||settingsGame?.system||'gba',active:!!engine,paused:paused||rewindSession.busy,linked:!!link||linkStarting,deadZone:settings.deadZone??.4}),
  action:kind=>{if(launching||exiting||rewindSession.busy)return;const actions={menu:showGameMenu,save:()=>{setPause(true);confirmStateSave(true);},load:showQuickLoad,speed:cycleSpeed,rewind:rewindNow};void guardUpdateTask(()=>Promise.resolve(actions[kind]?.()).catch(error))();},
@@ -130,7 +133,7 @@ let dpadViews=[];
 const linkPanel=floatingPanel($('#link-panel'),{handle:$('#link-panel-drag'),trigger:$('#player-link'),close:$('#link-panel-close'),onInteract:release,onHide:()=>linkControls.cancelFinish()});
 const linkControls=createLinkControls({
  state:{get engine(){return engine;},set engine(v){if(engine!==v)void captureControls.stop('core-change');engine=v;for(const core of v?.cores||[v])if(core)core.onAudioState=updateAudioButton;updateAudioButton();},get current(){return current;},get protection(){return protection;},
- get link(){return link;},set link(v){link=v;},get starting(){return linkStarting;},set starting(v){linkStarting=v;if(v){void rewindSession.clear();release();}},
+ get link(){return link;},set link(v){link=v;},get starting(){return linkStarting;},set starting(v){linkStarting=v;if(v){void rewindSession.clear();release();}syncSpeed();},
  get message(){return linkMessage;},set message(v){linkMessage=v;},get blocked(){return linkSaveBlocked;},set blocked(v){linkSaveBlocked=v;}},
  setPause,release,applySettings,updateLinkButton,panel:linkPanel,toast,error,exitGame,download
 });
@@ -161,7 +164,7 @@ function syncRuntime(){
  const fps=current?.system==='nds'&&coreFor(current).renderLimit&&settings.ndsPowerSave!==false?30:Math.min(60,(engine?.fps||60)*(settings.speed||1));
  performanceDiagnostics.configure({enable:settings.measurePerformance===true,running:active,engine,fps});
 }
-function applySettings(){syncRuntime();$$('#quick-actions button').forEach(b=>b.disabled=!!link);document.documentElement.dataset.theme=settings.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):settings.theme;$('#screen').className=settings.filter==='smooth'?'smooth':settings.filter==='scanlines'?'scanlines':'';engine?.setVolume(settings.muted?0:settings.volume);updateAudioButton();$('#screen').dataset.scaling=settings.screenScaling||'fit';engine?.setSpeed(link?1:settings.speed);engine?.setPreservePitch?.(true);updateSpeedButton();updateLinkButton();engine?.setFilter?.(settings.filter);engine?.video?.setStrength(settings.filterStrength??.5);engine?.videos?.forEach(video=>video.setStrength(settings.filterStrength??.5));$$('[data-filter-strength]').forEach(el=>el.hidden=!['lcd','crt'].includes(settings.filter));engine?.setCartridgeOptions?.(settings);engine?.setNDSOptions?.(settings);engine?.setRenderLimit?.(settings.ndsPowerSave!==false);$('#fps-meter').hidden=!settings.showFps;rewindSession.configure(settings.rewindEnabled);guardUpdateTask(()=>preferences.save())().catch(()=>{});}
+function applySettings(){syncRuntime();$$('#quick-actions button').forEach(b=>b.disabled=!!link);document.documentElement.dataset.theme=settings.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):settings.theme;$('#screen').className=settings.filter==='smooth'?'smooth':settings.filter==='scanlines'?'scanlines':'';engine?.setVolume(settings.muted?0:settings.volume);updateAudioButton();$('#screen').dataset.scaling=settings.screenScaling||'fit';syncSpeed();engine?.setPreservePitch?.(true);updateLinkButton();engine?.setFilter?.(settings.filter);engine?.video?.setStrength(settings.filterStrength??.5);engine?.videos?.forEach(video=>video.setStrength(settings.filterStrength??.5));$$('[data-filter-strength]').forEach(el=>el.hidden=!['lcd','crt'].includes(settings.filter));engine?.setCartridgeOptions?.(settings);engine?.setNDSOptions?.(settings);engine?.setRenderLimit?.(settings.ndsPowerSave!==false);$('#fps-meter').hidden=!settings.showFps;rewindSession.configure(settings.rewindEnabled);guardUpdateTask(()=>preferences.save())().catch(()=>{});}
 function bindActions(root,handlers){root.querySelectorAll('[data-action]').forEach(el=>el.onclick=guardUpdateTask(()=>{try{return Promise.resolve(!rewindSession.busy?handlers[el.dataset.action]?.():undefined).catch(error);}catch(e){error(e);}}));}
 function sheet(title,html,resume=false,{root=false,onBack=null,confirmation=false}={}){
  captureControls.hide();
@@ -241,7 +244,10 @@ function showROMUpdatePicker(){
  $$('[data-update-rom]').forEach(button=>button.onclick=()=>{const game=library.find(game=>game.id===button.dataset.updateRom);if(game)gameInfo.updateROM(game,{onBack:showROMUpdatePicker});});
 }
 
-function bindSettings(root){root.querySelectorAll('[data-setting]').forEach(el=>el.onchange=()=>{settings[el.dataset.setting]=el.type==='checkbox'?(el.dataset.invert?!el.checked:el.checked):['volume','speed','hapticStrength','deadZone','filterStrength'].includes(el.dataset.setting)?Number(el.value):el.value;if(el.dataset.setting==='hapticStrength')settings.haptics=!!settings.hapticStrength;const value=el.closest('.native-select')?.querySelector('.native-value');if(value)value.textContent=el.selectedOptions[0].textContent;applySettings();const scope=$('#game-preferences-mode'),game=current||settingsGame;if(scope&&game){scope.textContent=hasGamePreferences(game)?tr('このゲームの設定'):tr('共通設定を使用');const reset=$('[data-action=resetPreferences]');if(reset)reset.disabled=!hasGamePreferences(game);const summary=scope.closest('[data-hide-defaults]');if(summary)summary.hidden=!hasGamePreferences(game);}if(['haptics','hapticStrength'].includes(el.dataset.setting)){if(settings.haptics)tapHaptic(settings);else stopHaptics();}if($('#video-filter-note'))$('#video-filter-note').hidden=settings.filter!=='edge4x';if(['touchControls','showFps','ndsSwapScreens','showCamera'].includes(el.dataset.setting))layoutSkin();});}
+function bindSettings(root){
+ const filter=root.querySelector('button[data-setting=filter]');
+ if(filter)filter.onclick=()=>openFilterPicker(filter,engine?.video||engine?.videos?.[0],settings.filterStrength);
+ root.querySelectorAll('[data-setting]').forEach(el=>el.onchange=()=>{settings[el.dataset.setting]=el.type==='checkbox'?(el.dataset.invert?!el.checked:el.checked):['volume','speed','hapticStrength','deadZone','filterStrength'].includes(el.dataset.setting)?Number(el.value):el.value;if(el.dataset.setting==='hapticStrength')settings.haptics=!!settings.hapticStrength;const value=el.closest('.native-select')?.querySelector('.native-value');if(value)value.textContent=el.selectedOptions[0].textContent;applySettings();const scope=$('#game-preferences-mode'),game=current||settingsGame;if(scope&&game){scope.textContent=hasGamePreferences(game)?tr('このゲームの設定'):tr('共通設定を使用');const reset=$('[data-action=resetPreferences]');if(reset)reset.disabled=!hasGamePreferences(game);const summary=scope.closest('[data-hide-defaults]');if(summary)summary.hidden=!hasGamePreferences(game);}if(['haptics','hapticStrength'].includes(el.dataset.setting)){if(settings.haptics)tapHaptic(settings);else stopHaptics();}if($('#video-filter-note'))$('#video-filter-note').hidden=settings.filter!=='edge4x';if(['touchControls','showFps','ndsSwapScreens','showCamera'].includes(el.dataset.setting))layoutSkin();});}
 async function importFiles(files){
  if(!files.length)return;
  if(importing){toast(tr('追加が終わるまでお待ちください。'));return;}
@@ -279,12 +285,13 @@ $('#rom-input').onchange=guardUpdateTask(e=>importFiles([...e.target.files]));
 document.body.dataset.dropLabel=tr('ROMをドロップして追加');
 let dragDepth=0;window.addEventListener('dragenter',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();dragDepth++;document.body.classList.add('drop-active');}});window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('dragleave',()=>{if(--dragDepth<=0)document.body.classList.remove('drop-active');});window.addEventListener('drop',e=>{e.preventDefault();dragDepth=0;document.body.classList.remove('drop-active');if(!engine)importFiles([...e.dataTransfer.files]);});
 function menuControlCells(game=current){return {
+ manual:nativeAction(tr('説明書・攻略PDF'),'manual','book'),
  swapScreen:dualScreen(game?.system)?nativeToggle(tr('画面切り替え'),'ndsSwapScreens','layers',!!settings.ndsSwapScreens):'',
  frameLimit:game?.system==='nds'&&coreFor(game).renderLimit?nativeToggle(tr('省電力モード'),'ndsPowerSave','bolt',settings.ndsPowerSave!==false,{detail:tr('描画を約30fpsに抑えて負荷を軽減')}):'',
  volume:nativeToggle(tr('音量'),'muted','volume',!settings.muted,{invert:true}),
  volumeLevel:row(tr('音量レベル'),tr`<input aria-label="音量レベル" data-setting="volume" type="range" min="0" max="1" step=".05" value="${settings.volume}">`,'volume'),
  fastForward:nativeSelect(tr('プレイ速度'),'speed','fast',[[1,tr('通常速度')],...[2,3,4,5].map(n=>[n,n+tr('倍速')])],settings.speed),
- shaders:nativeSelect(tr('映像フィルター'),'filter','image',videoFilters,settings.filter)+filterStrengthControl(settings)+videoFilterNote(settings.filter),
+ shaders:filterPickerControl(settings.filter)+filterStrengthControl(settings)+videoFilterNote(settings.filter),
  haptic:supportsHaptics()?nativeSelect(tr('タッチの振動'),'hapticStrength','haptic',[[0,tr('オフ')],[8,tr('弱振動')],[20,tr('強振動')]],settings.haptics?(settings.hapticStrength||8):0):nativeAction(tr('タッチの振動'),null,'haptic',tr('このブラウザでは非対応')),
  controllerSetting:nativeAction(tr('コントローラー・キーボード'),'controllers','game'),
  rewindEnabled:game&&supportsRewind(game.system,coreFor(game).key)?nativeToggle(tr('巻き戻しを記録'),'rewindEnabled','history',!!settings.rewindEnabled,{detail:tr('最大10秒・記録用メモリ8 MiBまで。通信中は停止')}):'',
@@ -295,12 +302,18 @@ function menuControlCells(game=current){return {
  screenScaling:nativeSelect(tr('画面スケーリング'),'screenScaling','expand',[['fit',tr('アスペクト比を維持')],['stretch',tr('引き伸ばし')],['fill',tr('画面を埋める')]],settings.screenScaling||'fit')
 };}
 const gameInfo=createGameInfo({sheet,closeSheet,launch,refresh,error,toast,download,showSkins,showControllers,showCheats,showCategory:game=>libraryView.showCategory(game),
+ showManual,
  showStartUpdates:(game,options)=>startUpdates.open(game,options),
  showStates:game=>showStates(null,false,{game}),importSave:game=>chooseSaveImport(game),applySave:applyGameSave,
  onClose:cleanup=>{sheetCleanup=cleanup;},beginGame:game=>{settingsGame=game;if(gameMenuReturn?.game.id!==game.id)gameMenuReturn={game,scrollTop:0};else gameMenuReturn.game=game;return gameMenuReturn.scrollTop;},preferenceSummary:gamePreferenceSummary,resetPreferences:game=>resetGamePreferences(game,()=>gameInfo.show(game)),settings:()=>settings,saveSettings:applySettings,controlCells:menuControlCells,bindSettings});
 // ManicEMU Game.handleTapAction's normal selection route. Core startup belongs
 // to GameInfoDetailView's explicit Play action (or an explicit state resume).
 function showDetails(game){gameInfo.show(game);}
+async function showManual(game){
+ const opener=$('#sheet [data-action=manual]');if(!opener)return;
+ const {openGameManual}=await import('./views/game-manual.js');
+ if(opener.isConnected&&opener.closest('dialog')?.open)openGameManual(game,opener);
+}
 function resetGamePreferences(game,back){confirmPreferenceReset({game,sheet,error,back,reset:async game=>{await preferences.reset(game);applySettings();if(engine)layoutSkin();}});}
 function showHistory(){const games=library.filter(g=>g.lastPlayed).sort((a,b)=>b.lastPlayed-a.lastPlayed);sheet(tr('プレイ履歴'),games.length?`<div class="settings-group">${games.slice(0,15).map(g=>action(esc(g.name),g.id,'chevron')).join('')}</div>`:tr('<p class="sheet-note">まだプレイしたゲームはありません。</p>'));bindActions($('#sheet-body'),Object.fromEntries(games.map(g=>[g.id,()=>showDetails(g)])));}
 function controlLayout(system,game){return game?.controlLayout??settings.controlLayouts?.[system]??{};}
@@ -406,7 +419,7 @@ function layoutSkin(force=true){if(!current||!skinPair||!engine)return;
  $$('#touch-controls .skin-button').forEach(btn=>{const item=rep.items[Number(btn.dataset.item)];btn.dataset.gameInput='';function input(e){if(Array.isArray(item.inputs)){if(item.inputs.includes('menu'))return;pressed.set(e.pointerId,item.inputs.reduce((v,k)=>v|(keybits[k]===undefined?0:1<<keybits[k]),0));}else{const r=btn.getBoundingClientRect();let bits=0;for(const d of builtinDpadDirections((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,settings))if(keybits[item.inputs[d]]!==undefined)bits|=1<<keybits[item.inputs[d]];pressed.set(e.pointerId,bits);}btn.classList.add('pressed');updateKeys();}
  btn.onpointerdown=e=>{e.preventDefault();if(item.inputs.includes?.('menu')){showGameMenu();return;}if(paused)return;engine?.unlockAudio();if($('#link-panel').contains(document.activeElement))document.activeElement.blur();skinPointers.start(btn,e,{move:Array.isArray(item.inputs)?undefined:input,end:()=>{pressed.delete(e.pointerId);btn.classList.toggle('pressed',skinPointers.has(btn));updateKeys();}});tapHaptic(settings);input(e);};});configureBuiltinTouchTargets($('#touch-controls'),settings);}
 function updateKeys(time){let keys=0,second=0;for(const [source,mask] of pressed){const player=source==='mapped-gamepad-2'?2:source==='mapped-keyboard'?inputControls.player(current?.system,'keyboard'):source==='mapped-gamepad'?1:inputControls.player(current?.system,'touch');if(player===2)second|=mask;else keys|=mask;}keys=inputControls.transform(keys,time);if(paused||launching||exiting||rewindSession.busy)keys=second=0;engine?.setKeys(keys);if(engine?.multiplayer)engine.setKeys(second,1);keys|=second;for(const view of dpadViews){const on=!!(keys&view.mask);if(on!==view.on){view.on=on;view.el.hidden=!on;}}}
-function release(){skinPointers.release();inputControls.release();stopHaptics();skinInputs?.release();pressed.clear();updateKeys();$$('.pressed').forEach(b=>b.classList.remove('pressed'));}
+function release(){skinPointers.release();cancelSpeedButton();inputControls.release();stopHaptics();skinInputs?.release();pressed.clear();updateKeys();$$('.pressed').forEach(b=>b.classList.remove('pressed'));}
 function setPause(v,reason='pause'){if(!v&&(linkStarting||link?.closed||rewindSession.busy||exitStage))return;if(v){cameraBinding?.cancel();captureControls.pause(reason);}else {pauseSaveTask=null;linkControls.foreground();if(link?.closed)return;}if(v&&playRunAt&&current){current.playDuration=(current.playDuration||0)+Math.max(0,Date.now()-playRunAt);playRunAt=0;}else if(!v&&!playRunAt&&engine)playRunAt=Date.now();paused=v;syncResume();release();if(!exitStage?.coreClosed)engine?.pause(v);void rewindSession.pause(v);if(!v)engine?.unlockAudio();syncRuntime();}
 $('#resume-game').onclick=()=>{if(engine&&!launching&&!exiting&&!document.hidden)setPause(false);};
 function savePausedGame(options={}){
@@ -470,7 +483,7 @@ function showGameMenu(){
  const stateButtons=shortcuts.filter(([id])=>stateAction(id)).map(([id,label,ic])=>`<button class="secondary" data-action="${id}" data-shortcut="${id}">${icon(ic)}<span>${esc(label)}</span></button>`).join('');
  sheet(tr('ゲームメニュー'),`<div class="state-shortcuts">${stateButtons}</div>`+gamePreferenceSummary(current,{hideDefaults:true})+groupedOptions(cells,settings.menuOrder),true);$('#sheet').classList.add('port-menu','native-menu');$('#close-sheet').dataset.action='play';$('#close-sheet').setAttribute('aria-label',tr('ゲームに戻る'));
  const handlers={cartridge:()=>current.system==='nds'?showNDSOptions({sheet,closeSheet,engine,settings,applySettings,toast}):showGBAOptions({sheet,engine,system:current.system,settings,applySettings,toast,onClose:fn=>{sheetCleanup=fn;}}),rewind:rewindNow,resetPreferences:()=>resetGamePreferences(current,showGameMenu),link:showLink,states:()=>showStates(),newState:()=>confirmStateSave(),quickLoad:showQuickLoad,saveData:showSaveData,cheats:showCheats,skins:()=>showSkins(current.system,current),controllers:()=>{showControllers();dialogResume=true;},
-  screenshot:captureScreenshot,
+  manual:()=>showManual(current),screenshot:captureScreenshot,
   fullscreen:async()=>{if(document.fullscreenElement)await document.exitFullscreen();else if($('#player').requestFullscreen)await $('#player').requestFullscreen();else toast(tr('Safariでは共有メニューからホーム画面に追加すると全画面で開けます。'));},restart:confirmRestart,exit:exitGame};
  bindSettings($('#sheet-body'));bindActions($('#sheet-body'),handlers);menuTools(shortcuts.filter(([id])=>!stateAction(id)),handlers);
 }
@@ -541,7 +554,7 @@ function showExitRetry(){
  bindActions($('#sheet-body'),{exit:exitGame});
 }
 async function exitGame(){
- if(launching||linkStarting||exiting||applyingSave)return;exiting=true;
+ if(launching||linkStarting||exiting||applyingSave)return;exiting=true;cancelSpeedButton();
  try{
   if(!exitStage){
    await captureControls.stop('exit');const wasLinked=!!link;await link?.close();if(!engine)return;
@@ -566,10 +579,15 @@ async function exitGame(){
 }
 function download(bytes,name){return exportFile(bytes,name);}
 download.close=()=>exportFile.close();
+function playbackSpeed(){return link||linkStarting?1:speedHeld?2:settings.speed;}
+function syncSpeed(){engine?.setSpeed(playbackSpeed());updateSpeedButton();}
 function updateSpeedButton(){
- const speed=link?1:settings.speed,button=$('#boost');
- button.querySelector('span').textContent=speed+'×';button.disabled=!!link;button.classList.toggle('fast',speed>1);
- button.setAttribute('aria-label',link?tr('通信中は1倍速'):tr`速度 ${speed}倍。押すと${speed%5+1}倍`);button.title=link?tr('通信中は1倍速'):tr('速度切替（1〜5倍） / Tab');
+ const speed=playbackSpeed(),button=$('#boost');
+ button.querySelector('span').textContent=speed+'×';button.disabled=!!link||linkStarting;button.classList.toggle('fast',speed>1);
+ button.setAttribute('aria-label',button.disabled?tr('通信中は1倍速'):tr`速度 ${speed}倍。押すと${settings.speed%5+1}倍`);
+ const hint=tr('速度ボタンを長押ししている間は2倍速になります。');
+ if(button.disabled)button.removeAttribute('aria-description');else button.setAttribute('aria-description',hint);
+ button.title=button.disabled?tr('通信中は1倍速'):tr('速度切替（1〜5倍） / Tab')+' · '+hint;
 }
 async function rewindNow(){const restored=await rewindSession.rewind();if(restored&&$('#sheet').open)closeSheet();return restored;}
 function skinAction(command){
@@ -589,7 +607,8 @@ function skinAction(command){
  const handler=actions[command];if(!handler){toast(tr('このスキンの操作はWeb版では使えません。'));return;}
  try{Promise.resolve(handler()).catch(error);}catch(e){error(e);}
 }
-function cycleSpeed(){if(!engine||paused||launching||exiting||link||linkStarting||rewindSession.busy)return;settings.speed=settings.speed%5+1;applySettings();}
+function canChangeSpeed(){return !!engine&&!paused&&!launching&&!exiting&&!link&&!linkStarting&&!rewindSession.busy&&!document.hidden;}
+function cycleSpeed(){if(!canChangeSpeed()||speedHeld)return;settings.speed=settings.speed%5+1;applySettings();}
 const screenshotPreview=createScreenshotPreview({host:$('#player'),onInteract:release,error});
 const captureControls=createCaptureControls({button:$('#player-camera'),host:$('#player'),getState:()=>({core:engine,name:current?.name,playing:!!engine&&!paused&&!launching&&!exiting&&!rewindSession.busy}),capture:captureScreenshot,onInteract:()=>{release();screenshotPreview.hide();},onReview:()=>{if(engine&&!paused)setPause(true);},error,onChange:()=>autoUpdates?.refresh()});
 function captureScreenshot(){if(!engine||!current||launching||exiting||rewindSession.busy)return;try{screenshotPreview.show(engine.screenshot(),current.name);if($('#sheet').open)closeSheet({dismiss:true});}catch(e){error(e);}}
@@ -613,15 +632,13 @@ function beginCameraMove(){
  };
 }
 cameraBinding=bindCameraButton($('#player-camera'),event=>captureControls.activate(event),{beginMove:beginCameraMove});
-$('#boost').onclick=cycleSpeed;
-$('#boost').onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();if(!e.repeat)cycleSpeed();}};
 let fpsEngine=null,fpsAt=0,fpsFrames=0;
-setInterval(()=>{const now=performance.now(),frames=engine?.frameCount?.()||0;if(!engine||paused||engine!==fpsEngine){fpsEngine=engine;fpsAt=now;fpsFrames=frames;$('#fps-meter').textContent=paused?tr('一時停止'):tr('計測中…');return;}if(now-fpsAt>=1000){const fps=Math.max(0,(frames-fpsFrames)*1000/(now-fpsAt));$('#fps-meter').textContent=$('#player').dataset.builtin==='true'?`${fps.toFixed(1)} fps · ${link?1:settings.speed}×`:tr`処理 ${fps.toFixed(1)} fps · ${link?1:settings.speed}倍`;fpsAt=now;fpsFrames=frames;}},250);
+setInterval(()=>{const now=performance.now(),frames=engine?.frameCount?.()||0;if(!engine||paused||engine!==fpsEngine){fpsEngine=engine;fpsAt=now;fpsFrames=frames;$('#fps-meter').textContent=paused?tr('一時停止'):tr('計測中…');return;}if(now-fpsAt>=1000){const fps=Math.max(0,(frames-fpsFrames)*1000/(now-fpsAt));$('#fps-meter').textContent=$('#player').dataset.builtin==='true'?`${fps.toFixed(1)} fps · ${playbackSpeed()}×`:tr`処理 ${fps.toFixed(1)} fps · ${link?1:settings.speed}倍`;fpsAt=now;fpsFrames=frames;}},250);
 async function showOffline(){
  sheet(tr('オフラインで使う'),tr`<p class="sheet-note" id="offline-status" role="status">保存状態を確認しています…</p><button class="primary wide-button" id="offline-download" disabled>オフライン用に準備</button><details class="sheet-note"><summary>詳細</summary><p>追加済みのゲームと現在の設定に必要なファイルを保存します。</p><p>コア・スキン・画面サイズを変えた場合は、もう一度準備してください。</p><button class="text-button wide-button" id="offline-all">すべてのファイルを保存</button></details>`);
  const button=$('#offline-download'),status=$('#offline-status'),all=$('#offline-all');let revision=0,timer,busy=false,ready=false;
  const hasGames=library.some(game=>!game.romMissing),idleLabel=hasGames?tr('オフライン用に準備'):tr('ゲームを追加');
- const plan=()=>offlineGamePlan(library,preferences.global,{...playerSize(),screenWidth:screen.width,screenHeight:screen.height});
+ const plan=async()=>offlineGamePlan(library,preferences.global,{...playerSize(),screenWidth:screen.width,screenHeight:screen.height,hasManual:await db.anyGameManual()});
  const update=result=>{if(!status.isConnected)return;ready=!!result.ready;status.textContent=ready?tr('現在のゲームと設定で、オフラインで遊べます。'):tr`あと${bytesLabel(result.missingBytes??result.bytes)}のダウンロードが必要です。`;button.textContent=ready?tr('完了'):tr('オフライン用に準備');button.disabled=false;};
  const check=async()=>{const token=++revision;ready=false;button.textContent=idleLabel;button.disabled=true;try{if(!hasGames){status.textContent=tr('先にゲームを追加してください。');button.disabled=false;return;}const selection=await plan(),result=await offlineStatus(false,()=>{},selection);if(token===revision&&!busy)update(result);}catch(e){if(token===revision&&status.isConnected){status.textContent=e.message;button.disabled=false;}}};
  const picker=$('#rom-input'),onPick=()=>{if(picker.files.length)closeSheet();};

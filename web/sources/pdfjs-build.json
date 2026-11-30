@@ -26,9 +26,11 @@
   },
   "shipped": [
     "build/pdf.mjs",
-    "build/pdf.worker.mjs"
+    "build/pdf.worker.mjs",
+    "cmaps/*.bcmap",
+    "cmaps/LICENSE"
   ],
-  "notes": "Unmodified upstream npm browser bundles, verified against the package SHA-512 integrity. Library/build source and licenses are supplied from the pinned Git commit; each included raw file was verified against its Git blob SHA-1. Test PDFs/fonts, viewer assets, CMaps and WASM codecs are not shipped. useWasm=false. No native Node canvas package is included. Optional renderer workers are not enabled, so pdf.renderer.mjs is not required.",
+  "notes": "Unmodified upstream npm browser bundles, verified against the package SHA-512 integrity. Library/build source and licenses are supplied from the pinned Git commit; each included raw file was verified against its Git blob SHA-1. Test PDFs/fonts, viewer assets and WASM codecs are not shipped. useWasm=false. No native Node canvas package is included. Optional renderer workers are not enabled, so pdf.renderer.mjs is not required. The original 168 compressed CMaps and their Adobe notice from the same verified tarball are stored unchanged in one deterministic ZIP for local manual rendering.",
   "sourceSelection": {
     "repository": "https://github.com/mozilla/pdf.js",
     "commit": "0a4153349dc473ba950fc17941c5ca7eda43c1de",
@@ -47,5 +49,13 @@
     ],
     "archiveRoot": "pdfjs-library",
     "archiveMtime": 0
+  },
+  "cmaps": {
+    "files": 168,
+    "license": "BSD-3-Clause (Adobe)",
+    "licensePath": "licenses/PDFjs-CMaps-Adobe.txt",
+    "archive": "vendor/pdfjs/cmaps.zip",
+    "packaging": "scripts/package-pdf-cmaps.py",
+    "sha256": "cf1f9f8f5369f7f96548e128aac9fe572b3a6bc4adc3c50afbf225bcbfc48785"
   }
 }

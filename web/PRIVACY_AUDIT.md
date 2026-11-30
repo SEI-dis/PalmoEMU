@@ -11,7 +11,7 @@
 | ライブラリ、画像、スキン | IndexedDBのlibrary、skins。表示用に端末内のdata/blob URLを使用 | src/app.js、src/skins/skins.js |
 | カバー画像 | IndexedDBのlibrary。端末内の画像をdata URLに変換 | src/views/cover.js |
 | 設定・入力機器別割り当て | localStorageのmanic-settings。機器名ではなくIDハッシュを保持。ROM・セーブのバイト列は保存しない | src/library/game-preferences.js、src/input/input-controls.js |
-| ライブラリ表示設定 | localStorageのpalmo-library-view-v1。許可したsort/groupだけを保存し、検索語・ゲーム名は含めない | src/library/library.js、src/views/library.js |
+| ライブラリ表示設定 | localStorageのpalmo-library-view-v1。許可したsort/group/columnsだけを保存し、検索語・ゲーム名は含めない | src/library/library.js、src/views/library.js |
 | 分類・お気に入り | IndexedDBのlibrary.category / library.favorite。一括バックアップの対象 | src/views/library.js、src/storage/storage.js、src/storage/backup.js |
 | ゲーム別設定 | IndexedDBのlibrary.preferences。共通設定への未変更項目の継承とリセット | src/library/game-preferences.js、src/storage/storage.js |
 | 一括バックアップ | 手動で端末へJSONダウンロード。復元前の置き換え対象と設定はIndexedDBのcoverCatalogs内の予約名前空間に1世代保持 | src/storage/backup.js、src/storage/storage.js |
@@ -51,7 +51,7 @@ OPFSは利用していません。sessionStorageには自動更新完了の通�
 - ROMファイルをOSの共有画面へ渡す処理と、ROMを書き出す処理は削除しました。起動リンクはURLのフラグメントにローカルのゲームIDだけを含み、ROM本体を含みません。フラグメントはサーバーへ送信しません。
 - 自動アップロード、解析、広告、クラウドセーブ、ROM取得サービスは実装していません。
   コアの生成JSにはバイナリ取得用のGET処理があります。ロード先は同じサイトの固定コアパスです。
-- PDFスキンはローカルのバイト列から処理します。PDF.jsも同梱し、外部フォント取得や
+- PDFスキンとゲームの説明書はローカルのバイト列から処理します。PDF.jsも同梱し、外部フォント取得や
   workerによるリソース取得を無効にしています。実行可能なPDFスクリプトは実行しません。
 - 作者・ライセンス・スキン案内の外部リンクを利用者が開くと、そのサイトへ移動します。
   アプリはROM・セーブをリンクに付加せず、referrerも送らない設定です。
@@ -155,7 +155,7 @@ iPhone実機の性能や最大容量のバックアップ操作を検証した�
 
 ## ライブラリ整理（2026-10-10）
 
-ライブラリ表示設定の `palmo-library-view-v1` は許可した `sort` / `group` の値だけを
+ライブラリ表示設定の `palmo-library-view-v1` は許可した `sort` / `group` / `columns` の値だけを
 localStorageへ保存します。この表示設定には検索語・ゲーム名・選択中のゲーム一覧を含めません。
 分類とお気に入りはIndexedDBのゲーム情報へ保存し、手動の一括バックアップに含めます。
 これらの項目がない旧バックアップでは現在の値を保ち、明示した未分類／お気に入り解除は復元します。

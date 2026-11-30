@@ -6,6 +6,7 @@ import * as db from '../storage/storage.js';
 import {escapeHTML as esc,hash,icon} from '../shared.js';
 import {saveKey,coreFor,compatibleState} from '../core/core-registry.js';
 import {stateRow} from '../components/manic-ui.js';
+import {bindItemHold} from '../components/item-hold.js';
 import {exportState,inspectState,importState} from '../storage/state-transfer.js';
 import {guardUpdateTask} from '../updates/update-activity.js';
 export function saveStatusText({at,stateAt,busy,error}){
@@ -29,7 +30,7 @@ export function createStateDialogs(api){
  });
 // SaveStateListView: manual/automatic segments and thumbnail rows. Editing is
 // separate from Continue, and deletion requires a confirmed selection.
-async function showStates(mode=null,editing=false,{interrupted=false,game=runtime.current}={}){
+async function showStates(mode=null,editing=false,{interrupted=false,game=runtime.current,selectedEntry}={}){
  if(!game||runtime.link||runtime.busy||transferBusy)return;
  const request=++viewGeneration,origin=$('#sheet-body').firstChild,ownerEngine=runtime.engine,ownerGame=runtime.current;
  const key=saveKey(game),live=!!ownerEngine&&runtime.protection.storageKey===key;
@@ -61,12 +62,40 @@ async function showStates(mode=null,editing=false,{interrupted=false,game=runtim
   const loaded=await transfer(async()=>{const state=await db.readStateSelection(game,selection);if(!runtime.engine){if(await launch(game,{skipRecovery:true})===false)return false;setPause(true);}if(game.id!==runtime.current?.id||runtime.link)throw new Error(tr('ゲームの状態が変わりました。'));await persist({checkpoint:true,reason:'before-state'});await runtime.invalidateHistory?.();await runtime.protection.restoreState(runtime.engine,state);if(mode==='auto')await persist({checkpoint:true,reason:'recovery'});return true;});
   if(loaded){closeSheet();toast(tr('再開しました。'));}
  });
- if(!editing)return;
+ const list=$('.save-entries');
+ list.addEventListener('click',event=>{
+  const button=event.target.closest('[data-state-preview]');
+  if(!button)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='state-image-preview';
+  dialog.setAttribute('aria-label',button.getAttribute('aria-label'));
+  dialog.innerHTML=`<div class="sheet-head"><h2></h2><button type="button" class="circle" aria-label="${esc(tr('プレビューを閉じる'))}">${icon('close')}</button></div>`;
+  dialog.querySelector('h2').textContent=button.closest('.save-entry').querySelector('strong').textContent;
+  dialog.append(button.querySelector('img').cloneNode());
+  const parent=$('#sheet'),dismiss=()=>dialog.close();
+  parent.addEventListener('close',dismiss,{once:true});
+  dialog.addEventListener('close',()=>{parent.removeEventListener('close',dismiss);dialog.remove();},{once:true});
+  dialog.querySelector('button').onclick=dismiss;
+  document.body.append(dialog);dialog.showModal();
+ });
+ if(!editing){
+  bindItemHold(list,'[data-state-index],[data-state-preview]',item=>{
+   const entry=entries[Number(item.dataset.stateIndex??item.dataset.statePreview)];
+   if(!entry||transferBusy)return false;
+   void showStates(mode,true,{interrupted,game,selectedEntry:entry}).catch(error);
+  });
+  return;
+ }
  if(mode==='auto'){const tools=document.createElement('div');tools.className='state-edit-tools';$('.save-entries').after(tools);}
  const exportButton=document.createElement('button');exportButton.id='export-selected-state';exportButton.textContent=tr('書き出す');exportButton.disabled=true;$('.state-edit-tools').insertBefore(exportButton,$('#delete-selected-states'));
  exportButton.onclick=()=>transfer(async()=>{if(selected.size!==1)return;const payload=await(async()=>{const record=await db.readStateSelection(game,entries[[...selected][0]]),result=await exportState(game,record);return {bytes:new TextEncoder().encode(result.text+'\n'),name:game.name+'-'+result.at+'.palmstate'};})();await download(payload.bytes,payload.name);});
  const update=()=>{const count=selected.size;exportButton.disabled=count!==1;if(mode==='auto')return;$('#delete-selected-states').disabled=!count;$('#delete-selected-states').textContent=count?tr`削除（${count}）`:tr('削除');$('#select-all-states').textContent=count===entries.length?tr('選択を解除'):tr('すべて選択');};
  $$('[data-state-select]').forEach(box=>box.onchange=()=>{const i=Number(box.dataset.stateSelect);if(mode==='auto'){selected.clear();$$('[data-state-select]').forEach(other=>{if(other!==box)other.checked=false;});}if(box.checked)selected.add(i);else selected.delete(i);update();});
+ if(selectedEntry){
+  const index=entries.findIndex(entry=>entry.key===selectedEntry.key&&entry.value.at===selectedEntry.value.at&&entry.index===selectedEntry.index);
+  const box=$(`[data-state-select="${index}"]`);
+  if(box){box.checked=true;box.onchange();box.focus();}
+ }
  if(mode==='auto')return; // Automatic recovery records can be shared, never deleted.
  $('#select-all-states').onclick=()=>{const all=selected.size===entries.length;selected.clear();$$('[data-state-select]').forEach((box,i)=>{box.checked=!all;if(!all)selected.add(i);});update();};
  $('#delete-selected-states').onclick=()=>{

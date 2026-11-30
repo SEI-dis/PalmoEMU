@@ -4,18 +4,18 @@
 // or prevent the browser's native editing, scrolling or click behavior.
 export function createSkinPointers(){
  const active=new Map();
- function finish(id){
+ function finish(id,event){
   const record=active.get(id);if(!record)return;
   active.delete(id);
   try{if(record.button.hasPointerCapture(id))record.button.releasePointerCapture(id);}catch{}
-  record.end();
+  record.end(event);
  }
  function release(type){for(const [id,record]of [...active])if(!type||record.type===type)finish(id);}
  const started=event=>{
   if(event.pointerType==='touch'&&event.isPrimary)release('touch');
   finish(event.pointerId);
  };
- const ended=event=>finish(event.pointerId);
+ const ended=event=>finish(event.pointerId,event);
  const moved=event=>{
   const record=active.get(event.pointerId);if(!record)return;
   if((record.type==='mouse'||record.type==='pen')&&event.buttons===0){finish(event.pointerId);return;}

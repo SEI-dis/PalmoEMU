@@ -82,7 +82,10 @@ const engine=process.env.BROWSER_ENGINE||'chromium',browserType=require('./brows
   const download=await page.evaluate(()=>new Promise(resolve=>{const channel=new MessageChannel();channel.port1.onmessage=event=>{if(event.data.done){channel.port1.close();resolve(event.data);}};navigator.serviceWorker.controller.postMessage({type:'download'},[channel.port2]);}));
   assert.ok(download.error,'An offline download using an old manifest also rejects new bytes');
   console.log('PASS '+engine+': old shell rejects mismatched core/vendor bytes and offline download does not contaminate its cache.');
-  failedAsset='assets/retry.js';await page.goto(base+'update.html');
+  failedAsset='assets/retry.js';
+  await page.evaluate(async()=>{const cache=await caches.open('manic-web:/:safety-1');await cache.delete('index.html');});
+  await page.goto(base);await page.waitForURL(base+'update.html');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('keep-save')),'unchanged','A missing older shell leads to the updater without clearing app data');
   await page.getByText('更新できませんでした。接続を確認し、もう一度お試しください。',{exact:true}).waitFor();
   assert.equal(await page.locator('#apply-update').isEnabled(),true,'A failed install offers a retry instead of latest');
   assert.equal(await page.locator('#update-status').textContent(),'更新できませんでした。接続を確認し、もう一度お試しください。');

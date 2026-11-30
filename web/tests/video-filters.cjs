@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+const {chooseFilter}=require('./choose-filter.cjs');
 // Synthetic pixels and cartridges only; never uses the user's browser profile.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('./browser-runtime.cjs');
@@ -95,7 +96,16 @@ function cartridge(){
   }
   // Settings and the in-game menu share the same persisted selection.
   await page.locator('[data-tab=settings]').click();await page.locator('[data-action=video]').click();
-  await page.getByRole('combobox',{name:'映像フィルター'}).selectOption('edge4x');await page.locator('#video-filter-note').waitFor();
+  const trigger=page.locator('[data-setting=filter]'),picker=page.locator('dialog.filter-picker');
+  await trigger.click();
+  assert.equal(await picker.getByRole('radio').count(),8);
+  await picker.locator('[data-preview-filter=edge2x]').click();
+  await picker.locator('.filter-preview canvas').waitFor();
+  assert.equal(await picker.locator('input:checked').getAttribute('value'),'pixel');
+  await page.keyboard.press('Escape');await picker.waitFor({state:'hidden'});
+  assert.equal(await trigger.getAttribute('value'),'pixel');
+  assert.equal(await trigger.evaluate(button=>document.activeElement===button),true);
+  await chooseFilter(page,'edge4x');await page.locator('#video-filter-note').waitFor();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('manic-settings')).filter),'edge4x');
   await page.reload();
   await page.locator('#rom-input').setInputFiles({name:'Filter-test.gba',mimeType:'application/octet-stream',buffer:Buffer.from(cartridge())});
@@ -103,10 +113,16 @@ function cartridge(){
   await page.waitForFunction(()=>document.querySelector('#screen canvas')?.width===960);
   await page.waitForFunction(()=>{const c=document.querySelector('#screen canvas');return c.getContext('2d').getImageData(160,320,1,1).data[0]>200;});
   await page.locator('#player-menu').click();
-  assert.equal(await page.locator('[data-setting=filter]').inputValue(),'edge4x');
+  assert.equal(await page.locator('[data-setting=filter]').getAttribute('value'),'edge4x');
   const canvas=page.locator('#screen canvas');
+  await trigger.click();await picker.locator('[data-preview-filter=pixel]').click();
+  const source=await picker.locator('.filter-preview canvas').evaluate(c=>[c.width,c.height,c.getContext('2d').getImageData(40,80,1,1).data[0]]);
+  assert.deepEqual(source.slice(0,2),[240,160],'Paused preview uses the game frame at native resolution');
+  assert.ok(source[2]>200,'The bright center of the test diamond appears in the preview');
+  assert.equal(await canvas.evaluate(c=>c.width),960,'Preview leaves the active renderer unchanged');
+  await page.keyboard.press('Escape');await picker.waitFor({state:'hidden'});
   for(const [mode,width]of [['edge2x',480],['pixel',240],['edge4x',960]]){
-   await page.locator('[data-setting=filter]').selectOption(mode);
+   await chooseFilter(page,mode);
    const state=await canvas.evaluate(c=>({width:c.width,height:c.height,nonBlack:c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4!==3&&v>0)}));
    assert.deepEqual(state,{width,height:width*2/3,nonBlack:true});
   }

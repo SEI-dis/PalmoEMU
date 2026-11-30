@@ -21,7 +21,7 @@ function fixture(fetcher,{files=['asset.bin'],putError,openError,cached=[]}={}){
   install:()=>event('install'),
   download:()=>event('message',{data:{type:'download'},ports:[{postMessage:message=>messages.push(message)}]}),
   status:()=>event('message',{data:{type:'status'},ports:[{postMessage:message=>messages.push(message)}]}),
-  runtime:()=>event('fetch',{request:{url:base+files[0],method:'GET',mode:'cors'}})
+  runtime:(mode='cors')=>event('fetch',{request:{url:base+files[0],method:'GET',mode}})
  };
 }
 function failedResponse(status,cancelled){return {ok:false,status,body:{cancel:async()=>cancelled.push(status)}};}
@@ -63,6 +63,18 @@ async function retirementProbe(activeVersion,wasActive){
  const quota=Object.assign(new Error('Storage unavailable'),{name:'QuotaExceededError'});
  test=fixture(success,{putError:quota});await assert.rejects(test.asset(),error=>error===quota);assert.equal(test.calls.length,1,'Cache writes are not retried');assert.deepEqual(test.delays,[]);
  test=fixture(success,{openError:quota});await assert.rejects(test.install(),error=>error===quota);assert.equal(test.calls.length,0,'Cache-open failure does not start network retries');assert.deepEqual(test.delays,[]);
+
+ for(const cacheFailure of [{putError:quota},{openError:quota}]){
+  test=fixture(success,{files:['index.html'],...cacheFailure});
+  const response=await test.runtime('navigate');
+  assert.equal(response.status,200);assert.equal(await response.text(),'verified application asset');
+  assert.equal(test.calls.length,1);assert.equal(test.entries.size,0);assertFetchSecurity(test);
+ }
+ test=fixture(()=>{throw new TypeError('Old document no longer at origin');},{files:['index.html']});
+ const missingShell=await test.runtime('navigate');
+ assert.equal(missingShell.status,302);assert.equal(missingShell.headers.get('Location'),base+'update.html');
+ test=fixture(()=>failedResponse(503,test.cancelled),{files:['update.html']});
+ assert.equal((await test.runtime('navigate')).status,503,'Never redirect the updater to itself');
 
  for(const failure of ['fetch','http']){
   test=fixture(()=>{if(failure==='fetch')throw new TypeError('Network or integrity failure');return failedResponse(503,test.cancelled);});

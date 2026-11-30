@@ -9,6 +9,14 @@
    Manipulation suppresses double-tap zoom while retaining scroll/pinch and native
    editing. Keep player/editor rules stricter and ordinary document pages unchanged. */
 html.app-shell,html.app-shell>body{touch-action:manipulation}
+/* The first render replaces this fallback. A slow or missing module must
+   leave a way to reach the updater without touching stored games. */
+.startup-recovery{animation:reveal-startup-recovery 0s 2s backwards}
+.state-preview-button{padding:0;overflow:hidden;cursor:zoom-in}
+.state-preview-button img{display:block;width:100%;height:100%;object-fit:contain}
+.state-image-preview>img{display:block;width:100%;max-height:65dvh;object-fit:contain;image-rendering:pixelated}
+.save-caption[data-state-index]{-webkit-touch-callout:none;user-select:none}
+@keyframes reveal-startup-recovery{from{visibility:hidden}to{visibility:visible}}
 /* Contain Android pull-to-refresh/overscroll only while a game is open.
    Keep panel/menu scrolling and normal page zoom available. */
 html:has(> body > #player:not([hidden])),body:has(> #player:not([hidden])){overscroll-behavior:none}

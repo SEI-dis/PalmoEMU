@@ -284,8 +284,11 @@ The mGBA JS adapter displays the paired local screenshot while paused after a
 restore, because the unchanged core state format does not include a framebuffer.
 
 PDF.js 6.5.438: Copyright 2024 Mozilla Foundation; Apache-2.0. Two unmodified
-upstream browser bundles are used solely to render imported local skin PDFs.
+upstream browser bundles render imported local skin PDFs and game manuals.
 Full Apache license, package provenance and filtered library/build source accompany them.
+Game manuals can load the 168 original character maps from the same npm package.
+Adobe Systems Incorporated, copyright 1990–2009. The [Adobe CMaps license](licenses/PDFjs-CMaps-Adobe.txt)
+is also included in the local CMap archive.
 Upstream PDF test documents, fonts, viewer artwork and native Node canvas are excluded.
 
 Emscripten 4.0.15: Emscripten authors, MIT/NCSA; musl by Rich Felker et al.;

@@ -1,5 +1,9 @@
 # Web版の公開に向けた確認記録 — 2026-10-13
 
+## 2026-12-01 — ゲーム別PDFの文字マップ
+
+固定済みのPDF.js 6.5.438配布パッケージからAdobeの文字マップ168点と付属LICENSEを取り出し、単一のZIPに格納した。元パッケージのSHA-512とZIPのSHA-256は `sources/pdfjs-build.json`、再作成手順は `scripts/package-pdf-cmaps.py` に記録。文字マップの著作権表示・BSD 3-Clauseの条件・免責をZIP内と `licenses/PDFjs-CMaps-Adobe.txt` に収録し、クレジット画面から原文を参照できる。検証に使ったPDFと端末フォントは配布物に含まれない。
+
 ## 2026-11-25 — メニューの並べ替え
 
 SortableJS 1.15.7 の[公式タグのコミット](https://github.com/SortableJS/Sortable/tree/031649b8116565e02419e8aa2d252d7d8c82b9da)から、コアの ES モジュール 6 本と AutoScroll 1 本を取得し、上流の Git blob と照合した。ブラウザーで直接読み込むため、`src/Sortable.js` の package.json からのバージョン読み込みを同じ値の文字列に置換し、空行 1 行のタブを除いた。MIT の著作権・許諾・免責の原文は `licenses/SortableJS-MIT.txt` に収録し、クレジットからも確認できる。対応ソース ZIP には配信と同じモジュールと許諾原文が入る。

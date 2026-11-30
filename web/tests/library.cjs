@@ -14,8 +14,33 @@ const kind=process.env.BROWSER_ENGINE||'chromium',base=process.env.TEST_URL||'ht
  await page.reload();await page.locator('[data-game=a]').waitFor();
  const ids=()=>page.locator('[data-game]').evaluateAll(nodes=>nodes.map(node=>node.dataset.game));
  const close=async()=>{await page.locator('#close-sheet').click();await page.locator('#sheet').waitFor({state:'hidden'});};
+ const gridColumns=selector=>page.locator(selector).first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+ assert.deepEqual(await page.evaluate(async()=>{
+  const {libraryDisplay}=await import('./src/library/library.js');
+  return [libraryDisplay({sort:'recent',group:'none'}),libraryDisplay({columns:'999'}).columns];
+ }),[{sort:'recent',group:'none',columns:'auto'},'auto'],'Older settings and invalid column counts use responsive sizing');
+ await page.setViewportSize({width:320,height:410});
+ await page.locator('#library-jump').waitFor();
+ await page.locator('#library-jump').click();await page.locator('[data-library-section="2"]').click();
+ assert.equal(await page.locator('#library-section-2').evaluate(el=>document.activeElement===el),true);
+ assert.ok(await page.evaluate(()=>window.scrollY>0));
+ await page.setViewportSize({width:390,height:844});
  // Sort the combined library, with deterministic ties and numeric name order.
- await page.locator('#library-sort').click();await page.locator('#library-group-choice').selectOption('none');await close();
+ await page.locator('#library-sort').click();await page.locator('#library-group-choice').selectOption('none');
+ assert.equal(await page.locator('#library-jump').count(),0,'One group needs no index');
+ for(const count of [2,3,4,5]){
+  await page.locator('[data-library-columns="'+count+'"]').click();
+  assert.equal(await gridColumns('#library .game-grid'),count);
+  assert.equal(await gridColumns('#library-column-preview'),count);
+  assert.equal(await page.locator('#library-column-preview .cover').count(),Math.min(count,4));
+ }
+ await page.setViewportSize({width:320,height:640});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
+ await close();
+ await page.reload();await page.locator('[data-game=a]').waitFor();assert.equal(await gridColumns('#library .game-grid'),5);
+ await page.locator('#library-sort').click();await page.locator('[data-library-columns=auto]').click();
+ const autoCount=await gridColumns('#library .game-grid');assert.equal(await gridColumns('#library-column-preview'),autoCount);
+ await close();await page.setViewportSize({width:390,height:844});
  assert.deepEqual(await ids(),['d','b','a','c']);
  for(const [sort,expected] of [['name-desc',['c','a','b','d']],['recent',['a','c','b','d']],['added',['b','c','a','d']],['playtime',['c','b','a','d']]]){
   await page.locator('#library-sort').click();await page.locator('#library-sort-choice').selectOption(sort);await close();assert.deepEqual(await ids(),expected,sort);
@@ -41,7 +66,7 @@ const kind=process.env.BROWSER_ENGINE||'chromium',base=process.env.TEST_URL||'ht
  await page.locator('#category-filter').selectOption('backlog');assert.deepEqual(await ids(),['c','a','d']);
  await page.locator('#library-sort').click();await page.locator('#library-group-choice').selectOption('category');await close();assert.deepEqual(await page.locator('.section-title>span:first-child').allTextContents(),['あとで遊ぶ']);
  await page.locator('#library-sort').click();await page.locator('#library-group-choice').selectOption('none');await close();
- assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('palmo-library-view-v1'))),{sort:'playtime',group:'none'},'Only display choices are persisted, never search terms or selected IDs');
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('palmo-library-view-v1'))),{sort:'playtime',group:'none',columns:'auto'},'Only display choices are persisted, never search terms or selected IDs');
  // All-select affects the visible search/filter results only. Changing a
  // filter clears selection so a hidden ROM cannot be deleted accidentally.
  await page.locator('#library-select-all').click();assert.equal(await page.locator('#library-selected-count').textContent(),'3件を選択');

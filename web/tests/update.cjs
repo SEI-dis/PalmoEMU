@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+const {chooseFilter}=require('./choose-filter.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./browser-runtime.cjs')[browserName];
 (async()=>{
@@ -361,11 +362,11 @@ const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./
   // Hold a real game-preference write after its menu closes. Both download
   // staging and activation must wait for this queued setting to commit.
   await second.evaluate(()=>{globalThis.holdUpdatePreference=new Promise(resolve=>{globalThis.finishUpdatePreference=resolve;});});
-  await second.getByRole('button',{name:'Original-update-testの設定を開く',exact:true}).click();await second.locator('[data-setting=filter]').selectOption('lcd');await second.locator('#close-sheet').click();
+  await second.getByRole('button',{name:'Original-update-testの設定を開く',exact:true}).click();await chooseFilter(second,'lcd');await second.locator('#close-sheet').click();
   revision=12;await second.evaluate(async()=>{await(await navigator.serviceWorker.ready).update();});await second.waitForFunction(async()=>!!(await navigator.serviceWorker.ready).waiting,{},{timeout:30000});
   assert.equal(await second.getByRole('dialog',{name:'アプリの更新',exact:true}).isVisible(),false,'Pending game settings are not interrupted even after their sheet closes');assert.equal(await second.evaluate(()=>globalThis.updateTestRevision),11);
   await second.evaluate(()=>finishUpdatePreference());await second.waitForFunction(()=>globalThis.updateTestRevision===12,{},{timeout:30000});
-  await second.getByRole('button',{name:'Original-update-testの設定を開く',exact:true}).click();assert.equal(await second.locator('[data-setting=filter]').inputValue(),'lcd');await second.locator('#close-sheet').click();
+  await second.getByRole('button',{name:'Original-update-testの設定を開く',exact:true}).click();assert.equal(await second.locator('[data-setting=filter]').getAttribute('value'),'lcd');await second.locator('#close-sheet').click();
   console.log('PASS: queued game settings finish before staging/activation and remain saved after reload.');
   // A real failed asset download gets a persistent, actionable notice. It can
   // be dismissed to keep using the installed app, or lead to manual updating.

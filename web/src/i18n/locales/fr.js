@@ -1444,5 +1444,20 @@ export default {
  "更新あり": "Mise à jour disponible",
  "画像の表示範囲。矢印キーで画像を移動": "Zone de recadrage. Utilisez les touches fléchées pour déplacer l’image.",
  "最終プレイ：⟪0⟫": "Dernière partie : ⟪0⟫",
- "合計⟪0⟫": "Total : ⟪0⟫"
+ "合計⟪0⟫": "Total : ⟪0⟫",
+ "PDF.js · スキンと説明書の表示": "PDF.js · Affichage des habillages et des manuels",
+ "説明書・攻略PDF": "Manuels et guides (PDF)",
+ "速度ボタンを長押ししている間は2倍速になります。": "Le jeu tourne à double vitesse tant que vous maintenez le bouton de vitesse enfoncé.",
+ "PDFが変更されました。開き直してください。": "Le PDF a changé. Ouvrez-le à nouveau.",
+ "PDFを開けませんでした。": "Impossible d’ouvrir le PDF.",
+ "64 MiB以下のPDFを選んでください。": "Choisissez un PDF de 64 MiB maximum.",
+ "前のページ": "Page précédente",
+ "ページ": "Page",
+ "次のページ": "Page suivante",
+ "表示倍率": "Zoom",
+ "PDFはセーブのバックアップに含まれません。": "Le PDF n’est pas inclus dans les copies de sauvegarde des parties.",
+ "このゲームのPDFを削除しますか？": "Supprimer le PDF de ce jeu ?",
+ "PDFを選ぶ": "Choisir un PDF",
+ "グループに移動": "Accéder à un groupe",
+ "カバーの列数": "Jaquettes par ligne"
 };

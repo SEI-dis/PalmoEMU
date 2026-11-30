@@ -1444,5 +1444,20 @@ export default {
  "更新あり": "Update available",
  "画像の表示範囲。矢印キーで画像を移動": "Crop area. Use the arrow keys to move the image.",
  "最終プレイ：⟪0⟫": "Last played: ⟪0⟫",
- "合計⟪0⟫": "Total: ⟪0⟫"
+ "合計⟪0⟫": "Total: ⟪0⟫",
+ "PDF.js · スキンと説明書の表示": "PDF.js · Skin and manual rendering",
+ "説明書・攻略PDF": "Manuals and guides (PDF)",
+ "速度ボタンを長押ししている間は2倍速になります。": "Hold the speed button to play at 2× speed.",
+ "PDFが変更されました。開き直してください。": "The PDF has changed. Reopen it.",
+ "PDFを開けませんでした。": "Could not open the PDF.",
+ "64 MiB以下のPDFを選んでください。": "Choose a PDF of 64 MiB or less.",
+ "前のページ": "Previous page",
+ "ページ": "Page",
+ "次のページ": "Next page",
+ "表示倍率": "Zoom",
+ "PDFはセーブのバックアップに含まれません。": "Save backups do not include the PDF.",
+ "このゲームのPDFを削除しますか？": "Delete this game’s PDF?",
+ "PDFを選ぶ": "Choose a PDF",
+ "グループに移動": "Jump to group",
+ "カバーの列数": "Covers per row"
 };

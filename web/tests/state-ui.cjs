@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+const {chooseFilter}=require('./choose-filter.cjs');
 // All test data is synthetic and stays in a separate browser context.
 const assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os');
 const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./browser-runtime.cjs')[browserName];
@@ -46,6 +47,16 @@ const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./
   await p.locator('.game-launch').click();await p.locator('.game-info-play').click();await p.locator('#loading').waitFor({state:'hidden'});
   for(let i=0;i<2;i++){await menu();await p.locator('[data-action=newState]').click();await p.locator('[data-slot-load]').first().waitFor();}
   assert.equal(await p.locator('[data-slot-load]').count(),2,'Append without replacing');assert.equal(await p.locator('[data-state-delete],[data-action=newState],#confirm-state-save').count(),0,'Read view has no adjacent save/delete action');assert.equal(await count(),2);
+  await p.locator('[data-state-preview="1"]').click();
+  const preview=p.locator('.state-image-preview');
+  await preview.waitFor();assert.equal(await preview.locator('h2').textContent(),'セーブ 2');
+  assert.equal(await preview.locator('img').getAttribute('src'),await p.locator('[data-state-preview="1"] img').getAttribute('src'));
+  await preview.getByRole('button').click();await preview.waitFor({state:'hidden'});
+  const caption=await p.locator('[data-state-index="1"]').boundingBox();
+  await p.mouse.move(caption.x+8,caption.y+8);await p.mouse.down();
+  await p.locator('[data-state-select="1"]:checked').waitFor();await p.mouse.up();
+  assert.equal(await p.locator('[data-state-select]:checked').count(),1);
+  await p.locator('#edit-states').click();await p.locator('[data-slot-load]').first().waitFor();
   const stateBounds=async()=>{
    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    return p.evaluate(()=>Object.fromEntries(['#sheet','.states-view .segmented','#close-sheet','.state-scroll'].map(selector=>{const r=document.querySelector(selector).getBoundingClientRect();return [selector,{x:r.x,y:r.y,width:r.width,height:r.height}];})));
@@ -64,9 +75,9 @@ const browserName=process.env.BROWSER_ENGINE||'chromium',browserType=require('./
   await p.setViewportSize({width:390,height:844});await screenshot('state-list');
   await menu();assert.equal(await p.locator('#sheet-title').textContent(),'ゲームメニュー');assert.equal(await p.locator('.action-tile,.menu-resume').count(),0);assert.equal(await p.locator('[data-shortcut]').count(),4);
   for(const [width,height] of [[240,844],[280,844],[320,844],[390,844],[844,390],[1024,768]]){await p.setViewportSize({width,height});await fits();if(width===280)await screenshot('game-menu-narrow');if(width===844)await screenshot('game-menu-landscape');}
-  await p.locator('[data-setting=filter]').selectOption('lcd');assert.equal(await p.locator('[data-setting=filterStrength]').isVisible(),true);
+  await chooseFilter(p,'lcd');assert.equal(await p.locator('[data-setting=filterStrength]').isVisible(),true);
   for(const [width,height]of [[240,844],[844,390]]){await p.setViewportSize({width,height});await fits();}
-  await p.locator('[data-setting=filter]').selectOption('pixel');
+  await chooseFilter(p,'pixel');
   await p.setViewportSize({width:390,height:844});await screenshot('game-menu');
   await p.locator('#close-sheet').click();await p.locator('#quick-save').click();assert.equal(await p.locator('#close-sheet').isVisible(),false);await p.locator('#cancel-state-save').click();assert.equal(await count(),2);await menu();await p.locator('[data-action=states]').click();
   await p.locator('#edit-states').click();await p.locator('[data-state-select]').first().check();await p.locator('#delete-selected-states').click();assert.equal(await count(),2);
