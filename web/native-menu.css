@@ -22,9 +22,16 @@ dialog.native-menu[open]{display:flex;flex-direction:column}
 .native-menu .native-value{flex:0 1 auto;max-width:44%;color:var(--menu-muted);font-size:13px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .native-menu .native-select select{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;opacity:0;cursor:pointer;grid-column:auto;font-size:16px}
 .native-menu .native-select:focus-within{outline:2px solid var(--menu-red);outline-offset:-3px}
-.filter-trigger .native-label{min-width:0;overflow-wrap:anywhere}
-.filter-trigger .native-value{max-width:45%;overflow-wrap:anywhere;text-align:right}
+.filter-trigger .native-label{min-width:3.5rem;overflow-wrap:anywhere}
+.filter-trigger .native-value{min-width:3.5rem;max-width:45%;overflow-wrap:anywhere;text-align:right}
 .filter-trigger>svg:last-child{width:15px;color:var(--secondary)}
+@media(max-width:320px){
+ .row.filter-trigger{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon label arrow" "icon value arrow";row-gap:2px}
+ .filter-trigger>svg:first-child{grid-area:icon}
+ .filter-trigger>svg:last-child{grid-area:arrow}
+ .row.filter-trigger .native-label{grid-area:label}
+ .row.filter-trigger .native-value{grid-area:value;max-width:none;white-space:normal;text-align:start}
+}
 .filter-picker{width:min(440px,calc(100% - 24px));padding:16px;overflow:hidden;max-height:min(88dvh,760px)}
 .filter-picker[open]{display:flex;flex-direction:column;gap:12px}
 .filter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}

@@ -95,8 +95,8 @@
     },
     {
       "path": "RELEASE_VALIDATION.md",
-      "bytes": 347583,
-      "sha256": "b43d988e4dbd9f4d99d7078569f4752f147554bca893450b216b61be22ebf2cf",
+      "bytes": 347878,
+      "sha256": "4fd488c148c6a50a74c414a90dd82e5f8d9f1248d8773370d16331b84447650f",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -906,7 +906,7 @@
     {
       "path": "index.html",
       "bytes": 9642,
-      "sha256": "6f23b7e8918389a1a53f66b17ca0800357ddc9db960a4b7ab189f20011089aed",
+      "sha256": "b1b305603a9e1ea254386e3f58be4cf0f6939509c6c93d617e089252f177f09a",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -1151,8 +1151,8 @@
     },
     {
       "path": "native-menu.css",
-      "bytes": 13267,
-      "sha256": "d77e650a51209fe3ff685a404efcf1cd3482d8f6691b01052c56927a372423b6",
+      "bytes": 13727,
+      "sha256": "bfcab13a9cf64865e102fa978afca2fed451acf36791f6aac3825ae5320b1e78",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42078,7 +42078,7 @@
     {
       "path": "sw.js",
       "bytes": 18300,
-      "sha256": "61cad614bd779800f03a3b0332d06ca0e9dbff365d51c6cf1f96b4d657272411",
+      "sha256": "ae86a09adc99b68dc6aaf4d8f8c96aefa1977b473786168a9c79ef71b0b75662",
       "component": "web-port-code-and-documentation"
     },
     {
