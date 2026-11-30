@@ -95,8 +95,8 @@
     },
     {
       "path": "RELEASE_VALIDATION.md",
-      "bytes": 347109,
-      "sha256": "48e4f602a76a32ccd6d9704f4ff494e0c7a188e2d29374ae3d15315fcdb9ca3e",
+      "bytes": 347583,
+      "sha256": "b43d988e4dbd9f4d99d7078569f4752f147554bca893450b216b61be22ebf2cf",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -906,7 +906,7 @@
     {
       "path": "index.html",
       "bytes": 9642,
-      "sha256": "096cc5b796306d98b7f35b4076fccec26b0005d8d5de84825f9335d47423eb7e",
+      "sha256": "6f23b7e8918389a1a53f66b17ca0800357ddc9db960a4b7ab189f20011089aed",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -41423,8 +41423,8 @@
     },
     {
       "path": "src/input/speed-button.js",
-      "bytes": 1805,
-      "sha256": "802eccdd778caa09d099833f6356c08462a099fba6f7f4035fa84b8fd1cf73c9",
+      "bytes": 2022,
+      "sha256": "62abb5e992bdc96319d6ad1e0011948bb1ae91354a119e36f5a59aa1e100cc9f",
       "component": "web-port-code-and-documentation"
     },
     {
@@ -42078,7 +42078,7 @@
     {
       "path": "sw.js",
       "bytes": 18300,
-      "sha256": "dead27cca9250008a66e61202568ed5d7a209f7810f4507072ad0a9f84fec63c",
+      "sha256": "61cad614bd779800f03a3b0332d06ca0e9dbff365d51c6cf1f96b4d657272411",
       "component": "web-port-code-and-documentation"
     },
     {
